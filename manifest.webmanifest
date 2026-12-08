@@ -1,0 +1,20 @@
+{
+  "name": "Ahl-e-Sunnat Videos by Abu Ameer Khusraw",
+  "short_name": "Ahl-e-Sunnat",
+  "description": "Videos by trusted Ahl-e-Sunnat scholars on aqaid, masail, tasawwuf and book lessons (darsiyat), sorted by topic. Compiled by Abu Ameer Khusraw.",
+  "id": "/ahlesunnat-video-library/",
+  "start_url": "/ahlesunnat-video-library/?source=app",
+  "scope": "/ahlesunnat-video-library/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b6e3c",
+  "theme_color": "#0b6e3c",
+  "lang": "en",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
