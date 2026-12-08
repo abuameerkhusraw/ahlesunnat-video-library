@@ -336,6 +336,11 @@ $('#menu').addEventListener('click',()=>{if(innerWidth<=1000)document.body.class
 $('#wch').addEventListener('click',e=>{const t=e.target.closest('[data-goch]');if(!t)return;st.ch=t.dataset.goch;st.cat='';st.sub='';goHome()});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#yt').href);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}setTimeout(()=>$('#cp').textContent='Copy link',1500)});
 addEventListener('hashchange',route);
+// On phones, turn to landscape when a YouTube video goes full screen, and back when it leaves
+const onFs=()=>{const el=document.fullscreenElement||document.webkitFullscreenElement;const o=screen.orientation;
+  if(el&&el.tagName==='IFRAME'&&/youtube\.com\/embed/.test(el.src)){if(o&&o.lock)o.lock('landscape').catch(()=>{})}
+  else if(!el&&o&&o.unlock){try{o.unlock()}catch(e){}}};
+document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
 
 load().catch(err=>{$('#count').textContent='Could not load the video list.';console.error(err)});
 }
