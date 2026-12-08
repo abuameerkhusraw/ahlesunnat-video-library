@@ -126,6 +126,22 @@ def main(src, dst):
             cat, sub = classify(t, c["name"])
             rows.append([vid, t, ci, v.get("d", ""), v.get("l", ""), cat, sub, 1 if v.get("k") == "s" else 0])
             channels[ci]["n"] += 1
+    # ---- Facebook pages: reels/videos (column 10 = "fb"; id is "fb_<videoId>") ----
+    try:
+        fbs = json.load(open("fb.json", encoding="utf-8"))
+    except FileNotFoundError:
+        fbs = []
+    for page in fbs:
+        ci = len(channels)
+        channels.append({"id": "fb:" + page["page"], "name": page["name"], "n": 0, "av": "", "fb": page["page"]})
+        for r in page["reels"]:
+            t = (r.get("t") or "").strip() or "Reel"
+            if EXCLUDE.search(t):
+                continue
+            cat, sub = classify(t, page["name"])
+            rows.append(["fb_" + r["id"], t, ci, "", "", cat, sub, 0, 0, 0, "fb"])
+            channels[ci]["n"] += 1
+
     # ---- Darsiyat: book-lesson playlists (lesson order kept in column 8) ----
     main_ids = {r[0] for r in rows}
     cindex = {c["id"]: i for i, c in enumerate(channels)}
