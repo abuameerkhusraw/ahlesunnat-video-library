@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اہلسنت ویڈیو لائبریری</title>
+<meta name="description" content="عقائدِ اہلسنت، مسائلِ شرعیہ اور صحیح تصوف پر معتبر علمائے اہلسنت کی ویڈیوز، موضوع وار۔ ویڈیو اپنے اصل پلیٹ فارم سے چلتی ہے۔">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, scholarly catalogue
+   IDEA   a madrasa library's card catalogue: drawers by topic, cards by speaker
+   PICTURE the three topic drawers with live counts, filling the header band
+   COLOUR deep teal ground band, white page, one gold accent for the active drawer
+   TYPE   Jameel Noori / Noto Nastaliq for Urdu headings, Naskh + Inter for titles
+   LAYOUT header band with drawers; filter rail + card grid; stacks under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#122326,#e7efee);--mute:light-dark(#5b6f72,#9db1b3);--band:#0f4c5c;--band2:#0b3a46;--gold:#d4a62a;--line:light-dark(#e2e8e8,#22323a);--card:light-dark(#f6f9f9,#141f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Naskh Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+.ur{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Noto Naskh Arabic",serif}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(160deg,var(--band),var(--band2));color:#fff;padding:28px max(5vw,16px) 30px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;max-width:1240px;margin:0 auto 22px}
+h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.6;font-weight:700}
+.sub{margin:0;color:#cfe3e4;font-size:16px;max-width:60ch}
+.drawers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
+.dr{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden}
+.dr::after{content:"";position:absolute;inset-inline:22% ;top:10px;height:6px;border-radius:6px;background:rgba(255,255,255,.28)}
+.dr b{font-size:clamp(22px,2.6vw,30px);line-height:1.7}
+.dr span{font:600 clamp(24px,3vw,34px)/1 "Inter",sans-serif;color:#fff;align-self:flex-start;direction:ltr}
+.dr:hover{background:rgba(255,255,255,.12)}
+.dr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dr[aria-pressed=true]{background:#fff;color:var(--band2)}
+.dr[aria-pressed=true] span{color:var(--band)}
+.dr[aria-pressed=true]::after{background:var(--gold)}
+@media(max-width:760px){.drawers{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{min-height:92px}}
+</style>
+<header>
+  <div class="top">
+    <div>
+      <h1 class="ur">اہلسنت ویڈیو لائبریری</h1>
+      <p class="sub">عقائدِ اہلسنت، مسائلِ شرعیہ اور صحیح تصوف پر معتبر علمائے اہلسنت کے بیانات، موضوع وار۔ ہر ویڈیو اپنے اصل پلیٹ فارم ہی سے چلتی ہے۔</p>
+    </div>
+  </div>
+  <div class="drawers" id="drawers"><div class="dr" style="opacity:.5"><b class="ur">لوڈ ہو رہا ہے…</b><span id="prog">0 KB</span></div></div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+aside{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:16px}
+label.h{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+.in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.in:focus-visible,.chip:focus-visible,.pg button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:38px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.chip small{font-family:Inter,sans-serif;opacity:.7;margin-inline-start:4px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--mute)}
+.bar strong{color:var(--ink)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+</style>
+<main>
+  <aside>
+    <div><label class="h" for="q">تلاش</label><input class="in" id="q" type="search" placeholder="مثلاً: namaz, وسیلہ, zakat"></div>
+    <div><label class="h">ذیلی موضوع</label><div class="chips" id="subs"></div></div>
+    <div><label class="h" for="ch">عالم / چینل</label><select class="in" id="ch"><option value="">تمام چینلز</option></select></div>
+    <div><label class="h" for="so">ترتیب</label><select class="in" id="so"><option value="new">نئی پہلے</option><option value="old">پرانی پہلے</option><option value="ch">چینل کے لحاظ سے</option></select></div>
+  </aside>
+
+  <style>
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .cd{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .th{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:16/9;background:#0b3a46 center/cover no-repeat}
+  .th:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .th i{position:absolute;inset:auto auto 8px 8px;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1 Inter,sans-serif;padding:4px 6px;border-radius:4px;font-style:normal;direction:ltr}
+  .th::before{content:"";position:absolute;inset:0;margin:auto;width:52px;height:36px;border-radius:9px;background:rgba(15,76,92,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/22px no-repeat;opacity:.92}
+  .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .tt{margin:0;font-size:15px;line-height:1.6;font-weight:600;direction:auto;text-align:start;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mt{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute)}
+  .tag{color:var(--band);font-weight:600}
+  :root[data-theme=dark] .tag{color:#7fc4cf}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#7fc4cf}}
+  .pg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+  .pg button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 12px}
+  .pg button[disabled]{opacity:.4;cursor:default}
+  .empty{padding:40px 10px;text-align:center;color:var(--mute)}
+  </style>
+  <section>
+    <div class="bar"><div id="count">…</div><div id="active"></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="pg" id="pg"></div>
+  </section>
+</main>
+
+<style>
+dialog{border:0;padding:0;border-radius:12px;width:min(960px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,20,24,.75)}
+.pl{aspect-ratio:16/9;background:#000}
+.pl iframe{width:100%;height:100%;border:0;display:block}
+.dh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px}
+.dh p{margin:0;font-weight:600;direction:auto;flex:1 1 300px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.p{background:var(--band);border-color:var(--band);color:#fff}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+</style>
+<dialog id="dlg">
+  <div class="pl" id="pl"></div>
+  <div class="dh"><p id="dt"></p><a class="btn p" id="yt" target="_blank" rel="noopener">یوٹیوب پر دیکھیں</a><button class="btn" id="cl" type="button">بند کریں</button></div>
+</dialog>
+<footer>ویڈیوز اور ان کے حقوق متعلقہ چینلز کے ہیں؛ یہاں صرف فہرست اور یوٹیوب کا اپنا پلیئر ہے، لہٰذا ویڈیو کا ویو اصل چینل ہی پر شمار ہوتا ہے۔</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PER=48;
+let D=null,st={cat:'',sub:'',ch:'',q:'',so:'new',p:1};
+try{Object.assign(st,JSON.parse(localStorage.getItem('vl-st')||'{}'),{p:1})}catch(e){}
+const save=()=>{try{localStorage.setItem('vl-st',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so}))}catch(e){}};
+
+// "3y ago" → approximate age in days, for sorting
+const age=d=>{const m=String(d).match(/(\d+)\s*(second|minute|hour|day|week|month|year|sec|min|hr|h|d|w|mo|y)/i);if(!m)return 1e6;const n=+m[1],u=m[2].toLowerCase();return n*(u.startsWith('y')?365:u.startsWith('mo')||u==='month'?30:u.startsWith('w')?7:u.startsWith('d')?1:0.01)};
+
+async function load(){
+  const r=await fetch('data.json');const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#prog').textContent=Math.round(got/1024)+' KB'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  D=JSON.parse(new TextDecoder().decode(buf));
+  D.v.forEach(v=>{v.a=age(v[3]);v.s=(v[1]+' '+D.channels[v[2]].name).toLowerCase()});
+  const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>a[0].name.localeCompare(b[0].name));
+  $('#ch').insertAdjacentHTML('beforeend',chs.map(([c,i])=>`<option value="${i}">${esc(c.name)} (${c.n})</option>`).join(''));
+  $('#ch').value=st.ch;$('#so').value=st.so;
+  render();
+}
+
+function base(){const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);return D.v.filter(v=>(st.ch===''||v[2]==st.ch)&&q.every(w=>v.s.includes(w)))}
+
+function render(){
+  const b=base();
+  const cnt={'':b.length};b.forEach(v=>cnt[v[5]]=(cnt[v[5]]||0)+1);
+  const cats=[['','تمام'],...Object.entries(D.catLabel)];
+  $('#drawers').innerHTML=cats.map(([k,l])=>`<button class="dr" type="button" data-c="${k}" aria-pressed="${st.cat===k}"><b class="ur">${esc(l)}</b><span>${(cnt[k]||0).toLocaleString('en')}</span></button>`).join('');
+  const inCat=b.filter(v=>!st.cat||v[5]===st.cat);
+  const sc={};inCat.forEach(v=>sc[v[6]]=(sc[v[6]]||0)+1);
+  const subs=st.cat?D.subs[st.cat]:Object.keys(sc).sort((a,c)=>sc[c]-sc[a]);
+  if(st.sub&&!sc[st.sub])st.sub='';
+  $('#subs').innerHTML=[`<button class="chip" type="button" data-s="" aria-pressed="${!st.sub}">سب</button>`,...subs.filter(s=>sc[s]).map(s=>`<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(s)}<small>${sc[s]}</small></button>`)].join('');
+  let L=inCat.filter(v=>!st.sub||v[6]===st.sub);
+  if(st.so==='new')L.sort((x,y)=>x.a-y.a);else if(st.so==='old')L.sort((x,y)=>y.a-x.a);else L.sort((x,y)=>x[2]-y[2]||x.a-y.a);
+  const pages=Math.max(1,Math.ceil(L.length/PER));st.p=Math.min(st.p,pages);
+  const P=L.slice((st.p-1)*PER,st.p*PER);
+  $('#count').innerHTML=`<strong>${L.length.toLocaleString('en')}</strong> ویڈیوز`;
+  $('#grid').innerHTML=P.length?P.map(v=>`<article class="cd"><button class="th" type="button" data-v="${esc(v[0])}" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/mqdefault.jpg')" aria-label="چلائیں: ${esc(v[1])}">${v[4]?`<i>${esc(v[4])}</i>`:''}</button><div class="bd"><h3 class="tt" dir="auto">${esc(v[1])}</h3><div class="mt"><span>${esc(D.channels[v[2]].name)}</span><span class="tag">${esc(v[6])}</span><span dir="ltr">${esc(v[3])}</span></div></div></article>`).join(''):`<div class="empty">اس انتخاب میں کوئی ویڈیو نہیں ملی۔</div>`;
+  const pb=[];const add=(n,l=n)=>pb.push(`<button type="button" data-p="${n}" ${n===st.p?'disabled':''}>${l}</button>`);
+  if(pages>1){add(Math.max(1,st.p-1),'‹ پچھلا');for(let i=Math.max(1,st.p-2);i<=Math.min(pages,st.p+2);i++)add(i);add(Math.min(pages,st.p+1),'اگلا ›')}
+  $('#pg').innerHTML=pb.join('');
+  save();
+}
+
+$('#drawers').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(!t||!D)return;st.cat=t.dataset.c;st.sub='';st.p=1;render()});
+$('#subs').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;st.p=1;render()});
+$('#pg').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(!t)return;st.p=+t.dataset.p;render();$('main').scrollIntoView({behavior:'smooth'})});
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;st.p=1;render()},200)});
+$('#ch').addEventListener('change',e=>{st.ch=e.target.value;st.p=1;render()});
+$('#so').addEventListener('change',e=>{st.so=e.target.value;render()});
+
+const dlg=$('#dlg');
+$('#grid').addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(!t)return;const v=D.v.find(x=>x[0]===t.dataset.v);
+  $('#pl').innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v[0])}?autoplay=1&rel=0" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('#dt').textContent=v[1];$('#yt').href='https://www.youtube.com/watch?v='+encodeURIComponent(v[0]);dlg.showModal()});
+const close=()=>{dlg.close()};
+$('#cl').addEventListener('click',close);
+dlg.addEventListener('close',()=>{$('#pl').innerHTML=''});
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+
+load().catch(err=>{$('#drawers').innerHTML='<div class="dr"><b class="ur">فہرست لوڈ نہیں ہو سکی</b><span>!</span></div>';console.error(err)});
+}
+</script>
+</body>
+</html>

@@ -1,2 +1,24 @@
-# ahlesunnat-video-library
-Free Ahl-e-Sunnat video library: aqaid, masail-e-shaiyya and tasawwuf videos, played on their original patform
+# Ahl-e-Sunnat Video Library
+
+A free, static index of videos by trusted Ahl-e-Sunnat scholars, arranged by topic:
+
+- **Aqaid-e-Ahlesunnat** (beliefs)
+- **Masail-e-Shariyya** (fiqh rulings)
+- **Tasawwuf** (sound Sufism)
+- Other talks (tafseer, hadith, seerah/history, general bayans)
+
+Nothing is downloaded or re-uploaded. Each video plays through YouTube's own embedded player (or opens on YouTube), so views count on the original channel.
+
+## Files
+
+- `index.html` – the whole site (search, topic and sub-topic filters, channel filter, paging, player dialog)
+- `data.json` – the video index: channels, categories and rows of `[videoId, title, channelIndex, published, length, category, subCategory, isLiveStream]`
+- `tools/classify.py` – builds `data.json` from a raw channel dump by matching title keywords to topics
+
+## Updating
+
+1. Collect the channels' video lists into `raw.json` (`{channelId: {name, vids: [{id, t, d, l, k}]}}`).
+2. Run `python3 tools/classify.py raw.json data.json`.
+3. Commit and push; GitHub Pages republishes automatically.
+
+Topic sorting is keyword-based, so some videos may land in the wrong section; fix by editing the keyword lists in `tools/classify.py`.
