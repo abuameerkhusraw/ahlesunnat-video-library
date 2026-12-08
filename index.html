@@ -32,7 +32,7 @@ header{background:linear-gradient(160deg,var(--band),var(--band2));color:#fff;pa
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;max-width:1240px;margin:0 auto 22px}
 h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.6;font-weight:700}
 .sub{margin:0;color:#cfe3e4;font-size:16px;max-width:60ch}
-.drawers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
+.drawers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
 .dr{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden}
 .dr::after{content:"";position:absolute;inset-inline:22% ;top:10px;height:6px;border-radius:6px;background:rgba(255,255,255,.28)}
 .dr b{font-size:clamp(22px,2.6vw,30px);line-height:1.7}
@@ -42,7 +42,8 @@ h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.6;font-weight:700}
 .dr[aria-pressed=true]{background:#fff;color:var(--band2)}
 .dr[aria-pressed=true] span{color:var(--band)}
 .dr[aria-pressed=true]::after{background:var(--gold)}
-@media(max-width:760px){.drawers{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{min-height:92px}}
+@media(max-width:960px){.drawers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.drawers{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{min-height:92px}.dr:first-child{grid-column:1/-1}}
 </style>
 <header>
   <div class="top">
