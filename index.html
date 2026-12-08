@@ -91,7 +91,13 @@ body.mini .guide{display:none}
 
 <style>
 .main{padding:0 24px 40px}
-.chips{position:sticky;top:56px;z-index:10;background:var(--bg);display:flex;gap:12px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chipbar{position:sticky;top:56px;z-index:10;background:var(--bg)}
+.chips{display:flex;gap:12px;overflow-x:auto;padding:12px 0;scrollbar-width:none;scroll-behavior:smooth}
+.carr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.carr:hover{background:var(--hov)}
+.carr.l{left:-4px;box-shadow:24px 0 16px -4px var(--bg)}
+.carr.r{right:-4px;box-shadow:-24px 0 16px -4px var(--bg)}
+.carr[hidden]{display:none}
 .chips::-webkit-scrollbar{display:none}
 .chp{flex:none;border:0;border-radius:8px;background:var(--chip);padding:0 12px;height:32px;cursor:pointer;font-weight:500;white-space:nowrap}
 .chp:hover{background:var(--chiph)}
@@ -113,7 +119,7 @@ body.mini .guide{display:none}
 @media(max-width:640px){.main{padding:0 12px 32px}.grid{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
 <main class="main" id="homev">
-  <div class="chips" id="chips" role="toolbar" aria-label="Sub-topics"></div>
+  <div class="chipbar"><button class="carr l" id="cl1" type="button" aria-label="Scroll left"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button><div class="chips" id="chips" role="toolbar" aria-label="Sub-topics"></div><button class="carr r" id="cr1" type="button" aria-label="Scroll right"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M8.6 16.6L10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button></div>
   <div class="info"><span id="count">Loading the library… <b id="prog">0 KB</b></span>
     <label>Sort <select id="so"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="ch">By channel</option></select></label></div>
   <div class="grid" id="grid"></div>
@@ -194,7 +200,7 @@ document.getElementById('sform').addEventListener('submit',async e=>{
   if(!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|facebook\.com|fb\.watch)\//i.test(link)){msg.textContent='Please paste a YouTube or Facebook link.';msg.className='msg err';return}
   const fd=new URLSearchParams();fd.set('entry.1350194163',link);fd.set('entry.1385493600',document.getElementById('s2').value.trim());fd.set('entry.1052917283',document.getElementById('s3').value.trim());
   document.getElementById('sgo').disabled=true;msg.textContent='Sending…';
-  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});msg.textContent='JazakAllah! Your suggestion has been sent for review.';e.target.reset();setTimeout(()=>sd.close(),2200)}
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});msg.textContent='Shukria! Your suggestion has been sent for review.';e.target.reset();setTimeout(()=>sd.close(),2200)}
   catch(err){msg.textContent='Could not send. Please check your internet and try again.';msg.className='msg err';document.getElementById('sgo').disabled=false}
 });
 }
@@ -301,6 +307,14 @@ const goHome=()=>{if(location.hash)location.hash='';else route()};
 
 $('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';document.body.classList.remove('open');goHome()});
 $('#grid').addEventListener('click',e=>{const t=e.target.closest('.plc');if(!t)return;st.sub=t.dataset.s;home();scrollTo(0,0)});
+const chips=$('#chips');
+const arrows=()=>{$('#cl1').hidden=chips.scrollLeft<4;$('#cr1').hidden=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-4};
+chips.addEventListener('scroll',arrows,{passive:true});
+new ResizeObserver(arrows).observe(chips);
+new MutationObserver(()=>{chips.scrollLeft=0;arrows()}).observe(chips,{childList:true});
+$('#cl1').addEventListener('click',()=>chips.scrollBy({left:-Math.max(200,chips.clientWidth*.7)}));
+$('#cr1').addEventListener('click',()=>chips.scrollBy({left:Math.max(200,chips.clientWidth*.7)}));
+chips.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&chips.scrollWidth>chips.clientWidth){e.preventDefault();chips.scrollLeft+=e.deltaY}},{passive:false});
 $('#chips').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;home()});
 $('#more').addEventListener('click',e=>{if(e.target.id==='mb')page()});
 $('#so').addEventListener('change',e=>{st.so=e.target.value;home()});
