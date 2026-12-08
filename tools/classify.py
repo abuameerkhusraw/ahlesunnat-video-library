@@ -138,6 +138,12 @@ def main(src, dst):
         title = re.sub(r"\s+", " ", pl["t"]).strip()
         if not pl["vids"]:
             continue
+        if title in dars_titles or not title:
+            owner = (dars.get("av", {}).get(pl["vids"][0].get("ch", ""), {}) or {}).get("name") or pl["vids"][0].get("cn", "")
+            title = (title or "Lessons") + " – " + owner
+            n = 2
+            while title in dars_titles:
+                title = title.rsplit(" #", 1)[0] + f" #{n}"; n += 1
         dars_titles.append(title)
         for v in pl["vids"]:
             cid = v.get("ch") or "unknown"
