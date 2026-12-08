@@ -44,13 +44,16 @@ a{color:inherit;text-decoration:none}
 .sbox input{flex:1;height:40px;border:1px solid var(--line);border-right:0;border-radius:40px 0 0 40px;padding:0 16px;background:var(--inbg);font-size:16px;outline:none}
 .sbox input:focus{border-color:#1c62b9}
 .sbox button{width:64px;height:40px;border:1px solid var(--line);border-radius:0 40px 40px 0;background:var(--chip);cursor:pointer;display:grid;place-items:center}
+.sug{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.sug:hover{background:var(--hov)}
+@media(max-width:800px){.sug span{display:none}.sug{padding:0 8px}}
 @media(max-width:640px){.bt{display:none}.top{gap:6px;padding:0 8px}}
 </style>
 <header class="top">
   <button class="ib" id="menu" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
   <a class="logo" id="home" href="#" aria-label="Home"><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><rect width="32" height="24" rx="6" fill="#0b6e3c"/><path d="M9 18h14v-1.5c0-3.6-2.6-6.4-7-7.8-4.4 1.4-7 4.2-7 7.8z" fill="#fff" opacity=".22"/><path d="M13 7.5v9l7.5-4.5z" fill="#fff"/></svg><span class="bt"><b>Ahl-e-Sunnat Videos</b><small>by Abu Ameer Khusraw</small></span></a>
   <div class="sbox"><form id="sf" role="search"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search" autocomplete="off"><button type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M20.9 19.5l-5.4-5.4A7 7 0 1 0 14 15.5l5.4 5.4zM5 10a5 5 0 1 1 10 0A5 5 0 0 1 5 10z"/></svg></button></form></div>
-  <span style="width:40px"></span>
+  <button class="sug" id="sugb" type="button"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span>Suggest a channel</span></button>
 </header>
 
 <style>
@@ -150,6 +153,52 @@ body.w #homev{display:none}
 </section>
 </div>
 
+<style>
+dialog.sd{border:0;border-radius:12px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 8px 40px rgba(0,0,0,.3)}
+dialog.sd::backdrop{background:rgba(0,0,0,.5)}
+.sd form{padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.sd h2{margin:0;font-size:20px;font-weight:500}
+.sd p{margin:0;color:var(--mute);font-size:14px}
+.sd label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.sd input,.sd textarea{font-size:16px;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--inbg);color:var(--ink)}
+.sd input:focus,.sd textarea:focus{outline:2px solid #0b6e3c;border-color:transparent}
+.sd textarea{min-height:90px;resize:vertical}
+.sd .row{display:flex;gap:8px;justify-content:flex-end}
+.sd .ok{background:#0b6e3c;color:#fff}
+.sd .msg{font-weight:500;color:#0b6e3c}
+.sd .msg.err{color:#c62828}
+</style>
+<dialog class="sd" id="sd">
+  <form id="sform">
+    <h2>Suggest a channel</h2>
+    <p>Know a trusted Ahl-e-Sunnat channel or a playlist of book lessons? Send it here. Every suggestion is reviewed before it is added.</p>
+    <label>YouTube channel or playlist link *<input id="s1" type="url" required placeholder="https://www.youtube.com/@..."></label>
+    <label>Scholar / channel name<input id="s2" type="text"></label>
+    <label>Note (topic, why it should be added, your name or contact – optional)<textarea id="s3"></textarea></label>
+    <div class="msg" id="smsg" role="status"></div>
+    <div class="row"><button class="pill" type="button" id="scl">Cancel</button><button class="pill ok" type="submit" id="sgo">Send suggestion</button></div>
+  </form>
+</dialog>
+<script>
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMHxSbaD4uugoSEsAv5TWUCbJ5fkqRNwH_mVvBJMP6kUCeqA/formResponse';
+const sd=document.getElementById('sd'),msg=document.getElementById('smsg');
+const open=()=>{msg.textContent='';msg.className='msg';document.getElementById('sgo').disabled=false;sd.showModal();document.getElementById('s1').focus()};
+document.getElementById('sugb').addEventListener('click',open);
+document.addEventListener('click',e=>{if(e.target.closest('[data-suggest]')){e.preventDefault();open()}});
+document.getElementById('scl').addEventListener('click',()=>sd.close());
+sd.addEventListener('click',e=>{if(e.target===sd)sd.close()});
+document.getElementById('sform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const link=document.getElementById('s1').value.trim();
+  if(!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|facebook\.com|fb\.watch)\//i.test(link)){msg.textContent='Please paste a YouTube or Facebook link.';msg.className='msg err';return}
+  const fd=new URLSearchParams();fd.set('entry.1350194163',link);fd.set('entry.1385493600',document.getElementById('s2').value.trim());fd.set('entry.1052917283',document.getElementById('s3').value.trim());
+  document.getElementById('sgo').disabled=true;msg.textContent='Sending…';
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});msg.textContent='JazakAllah! Your suggestion has been sent for review.';e.target.reset();setTimeout(()=>sd.close(),2200)}
+  catch(err){msg.textContent='Could not send. Please check your internet and try again.';msg.className='msg err';document.getElementById('sgo').disabled=false}
+});
+}
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -184,7 +233,7 @@ function guide(){
   const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>b[0].n-a[0].n);
   $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'||k==='darsiyat'?'none':'currentColor'}" stroke="${k==='masail'||k==='darsiyat'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`).join('')
    +`<hr><h4>Scholars &amp; channels</h4>`+chs.map(([c,i])=>`<button class="gi" type="button" data-ch="${i}">${av(i)}<span>${esc(c.name)}</span></button>`).join('')
-   +`<hr><div class="brand"><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span></div>`;
+   +`<hr><div class="brand"><a href="#" data-suggest style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#0b6e3c;color:#fff;align-self:flex-start;margin-bottom:8px">+ Suggest a channel</a><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span></div>`;
 }
 
 function filtered(){
