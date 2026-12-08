@@ -250,7 +250,7 @@ function filtered(){
 function home(){
   const b=filtered();const sc={};b.forEach(v=>sc[v[6]]=(sc[v[6]]||0)+1);
   if(st.sub&&!sc[st.sub])st.sub='';
-  const subs=(st.cat?D.subs[st.cat]:Object.keys(sc).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
+  const dset=new Set(D.subs.darsiyat||[]);const subs=(st.cat?D.subs[st.cat]:Object.keys(sc).filter(k=>!dset.has(k)).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
   $('#chips').innerHTML=[`<button class="chp" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...subs.map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}</button>`)].join('');
   L=b.filter(v=>!st.sub||v[6]===st.sub);
   if(st.cat==='darsiyat'&&!st.sub&&!st.q){books(b);return}
