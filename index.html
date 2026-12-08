@@ -60,7 +60,8 @@ a{color:inherit;text-decoration:none}
 .gi .av{width:24px;height:24px;font-size:11px}
 .gi span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gi em{margin-left:auto;font-style:normal;color:var(--mute);font-size:12px}
-.av{flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;width:36px;height:36px;font-size:14px}
+.av{flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;width:36px;height:36px;font-size:14px;position:relative;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ic{width:24px;height:24px;flex:none}
 body.mini .wrap{grid-template-columns:minmax(0,1fr)}
 body.mini .guide{display:none}
@@ -148,7 +149,7 @@ const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st
 const age=d=>{const m=String(d).match(/(\d+)\s*(second|minute|hour|day|week|month|year|sec|min|hr|h|d|w|mo|y)/i);if(!m)return 1e6;const n=+m[1],u=m[2].toLowerCase();return n*(u.startsWith('y')?365:u.startsWith('mo')||u==='month'?30:u.startsWith('w')?7:u.startsWith('d')?1:0.01)};
 const UNIT={y:'year',mo:'month',w:'week',d:'day',h:'hour'};
 const ago=d=>{const m=String(d).match(/^(Streamed\s+)?(\d+)\s*(y|mo|w|d|h)\b/i);if(!m)return String(d);const n=+m[2],u=UNIT[m[3].toLowerCase()];return (m[1]?'Streamed ':'')+n+' '+u+(n===1?'':'s')+' ago'};
-const av=(ci,cls='av')=>{const c=D.channels[ci];const ch=[...c.name.replace(/^(mufti|allama|allaamah|peer|pir|dr|syed)\s+/i,'')][0]||'?';return `<span class="${cls}" style="background:${COL[ci%COL.length]}">${esc(ch.toUpperCase())}</span>`};
+const av=(ci,cls='av')=>{const c=D.channels[ci];const ch=[...c.name.replace(/^(mufti|allama|allaamah|peer|pir|dr|syed)\s+/i,'')][0]||'?';const img=c.av&&/^https:\/\/yt\d\.(ggpht|googleusercontent)\.com\//.test(c.av)?`<img src="${esc(c.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';return `<span class="${cls}" style="background:${COL[ci%COL.length]}">${esc(ch.toUpperCase())}${img}</span>`};
 const thumb=v=>`<div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/mqdefault.jpg">${v[7]&&!v[4]?'<span class="dur live">LIVE</span>':v[4]?`<span class="dur">${esc(v[4])}</span>`:''}</div>`;
 
 async function load(){

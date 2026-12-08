@@ -98,13 +98,24 @@ def classify(title, chname):
     return ("other", "اصلاحی و عمومی بیانات")
 
 
+DROP_CHANNELS = {"UCBuG_JVjYjkMaswf_kb6B9w"}  # "Tasawwuf" channel: qawwali, not bayanat
+AVATARS = {}
+
+
 def main(src, dst):
+    global AVATARS
     raw = json.load(open(src, encoding="utf-8"))
+    try:
+        AVATARS = json.load(open("avatars.json", encoding="utf-8"))
+    except FileNotFoundError:
+        AVATARS = {}
     channels, rows = [], []
     seen = set()
     for cid, c in raw.items():
+        if cid in DROP_CHANNELS:
+            continue
         ci = len(channels)
-        channels.append({"id": cid, "name": c["name"].strip(), "n": 0})
+        channels.append({"id": cid, "name": c["name"].strip(), "n": 0, "av": AVATARS.get(cid, "")})
         for v in c["vids"]:
             vid, t = v.get("id"), (v.get("t") or "").strip()
             if not vid or not t or vid in seen:
