@@ -1,138 +1,155 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahl-e-Sunnat Video Library</title>
 <meta name="description" content="Videos by trusted Ahl-e-Sunnat scholars on beliefs (aqaid), Islamic rulings (masail) and sound tasawwuf, sorted by topic. Every video plays on its original platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  calm, scholarly catalogue
-   IDEA   a madrasa library's card catalogue: drawers by topic, cards by speaker
-   PICTURE the three topic drawers with live counts, filling the header band
-   COLOUR deep teal ground band, white page, one gold accent for the active drawer
-   TYPE   Jameel Noori / Noto Nastaliq for Urdu headings, Naskh + Inter for titles
-   LAYOUT header band with drawers; filter rail + card grid; stacks under 760px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#122326,#e7efee);--mute:light-dark(#5b6f72,#9db1b3);--band:#0f4c5c;--band2:#0b3a46;--gold:#d4a62a;--line:light-dark(#e2e8e8,#22323a);--card:light-dark(#f6f9f9,#141f23)}
+/* VOICE  familiar video-platform layout, quiet and dense
+   IDEA   YouTube home + watch page, with topics in place of the guide
+   PICTURE the thumbnail grid itself
+   COLOUR white / near-black, grey chips, one teal accent for the brand mark
+   TYPE   Roboto, Noto Naskh for Urdu/Arabic titles
+   LAYOUT 56px top bar, 240px guide, chip row, auto-fill grid; watch = player + related */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--mute:light-dark(#606060,#aaaaaa);--chip:light-dark(#f2f2f2,#272727);--chiph:light-dark(#e5e5e5,#3f3f3f);--line:light-dark(#e5e5e5,#303030);--hov:light-dark(#f2f2f2,#272727);--acc:#0f766e;--inbg:light-dark(#ffffff,#121212)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
-.ur{font-family:"Inter",system-ui,sans-serif;letter-spacing:-.02em}
-.tt{font-family:"Inter","Noto Naskh Arabic",sans-serif}
-a{color:inherit}
-button,input,select{font:inherit;font-size:16px}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 Roboto,"Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:linear-gradient(160deg,var(--band),var(--band2));color:#fff;padding:28px max(5vw,16px) 30px}
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;max-width:1240px;margin:0 auto 22px}
-h1{margin:0 0 6px;font-size:clamp(30px,4.4vw,46px);line-height:1.1;font-weight:700}
-.sub{margin:0;color:#cfe3e4;font-size:16px;max-width:60ch}
-.drawers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
-.dr{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);position:relative;overflow:hidden}
-.dr::after{content:"";position:absolute;inset-inline:16px 60%;top:10px;height:6px;border-radius:6px;background:rgba(255,255,255,.28)}
-.dr b{font-size:clamp(17px,1.8vw,21px);line-height:1.25;font-weight:600}
-.dr span{font:600 clamp(24px,3vw,34px)/1 "Inter",sans-serif;color:#fff;align-self:flex-end}
-.dr:hover{background:rgba(255,255,255,.12)}
-.dr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.dr[aria-pressed=true]{background:#fff;color:var(--band2)}
-.dr[aria-pressed=true] span{color:var(--band)}
-.dr[aria-pressed=true]::after{background:var(--gold)}
-@media(max-width:960px){.drawers{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.drawers{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{min-height:92px}.dr:first-child{grid-column:1/-1}}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--bg)}
+.ib{width:40px;height:40px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--hov)}
+.ib:focus-visible,.gi:focus-visible,.chp:focus-visible,.card:focus-visible,.rel:focus-visible{outline:2px solid #1c62b9;outline-offset:2px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:18px;letter-spacing:-.4px;white-space:nowrap;cursor:pointer}
+.logo svg{flex:none}
+.logo small{font-weight:400;color:var(--mute);font-size:11px;align-self:flex-start;margin-top:4px}
+.sbox{flex:1;display:flex;justify-content:center}
+.sbox form{display:flex;width:min(640px,100%)}
+.sbox input{flex:1;height:40px;border:1px solid var(--line);border-right:0;border-radius:40px 0 0 40px;padding:0 16px;background:var(--inbg);font-size:16px;outline:none}
+.sbox input:focus{border-color:#1c62b9}
+.sbox button{width:64px;height:40px;border:1px solid var(--line);border-radius:0 40px 40px 0;background:var(--chip);cursor:pointer;display:grid;place-items:center}
+@media(max-width:640px){.logo b{display:none}.top{gap:6px;padding:0 8px}}
 </style>
-<header>
-  <div class="top">
-    <div>
-      <h1 class="ur">Ahl-e-Sunnat Video Library</h1>
-      <p class="sub">Talks by trusted Ahl-e-Sunnat scholars on beliefs, Islamic rulings and sound tasawwuf, sorted by topic. Every video plays from its original platform.</p>
-    </div>
-  </div>
-  <div class="drawers" id="drawers"><div class="dr" style="opacity:.5"><b class="ur">Loading…</b><span id="prog">0 KB</span></div></div>
+<header class="top">
+  <button class="ib" id="menu" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <a class="logo" id="home" href="#" aria-label="Home"><svg width="30" height="21" viewBox="0 0 30 21"><rect width="30" height="21" rx="5" fill="#0f766e"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg><b>Ahl-e-Sunnat<small> Videos</small></b></a>
+  <div class="sbox"><form id="sf" role="search"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search" autocomplete="off"><button type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M20.9 19.5l-5.4-5.4A7 7 0 1 0 14 15.5l5.4 5.4zM5 10a5 5 0 1 1 10 0A5 5 0 0 1 5 10z"/></svg></button></form></div>
+  <span style="width:40px"></span>
 </header>
 
 <style>
-main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 60px}
-aside{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:16px}
-label.h{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
-.in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-.in:focus-visible,.chip:focus-visible,.pg button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:38px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
-.chip small{font-family:Inter,sans-serif;opacity:.7;margin-inline-start:4px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--mute)}
-.bar strong{color:var(--ink)}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.guide{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:12px}
+.guide h4{margin:12px 12px 4px;font-size:16px;font-weight:500}
+.guide hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.gi{display:flex;align-items:center;gap:20px;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;cursor:pointer;text-align:left;font-size:14px}
+.gi:hover{background:var(--hov)}
+.gi[aria-current=true]{background:var(--chip);font-weight:500}
+.gi .av{width:24px;height:24px;font-size:11px}
+.gi span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi em{margin-left:auto;font-style:normal;color:var(--mute);font-size:12px}
+.av{flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;width:36px;height:36px;font-size:14px}
+.ic{width:24px;height:24px;flex:none}
+body.mini .wrap{grid-template-columns:minmax(0,1fr)}
+body.mini .guide{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.guide{display:none;position:fixed;z-index:30;left:0;top:56px;width:260px;background:var(--bg);box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}body.open .guide{display:block}body.mini .guide{display:none}}
 </style>
-<main>
-  <aside>
-    <div><label class="h" for="q">Search</label><input class="in" id="q" type="search" placeholder="e.g. namaz, wasila, zakat"></div>
-    <div><label class="h">Sub-topic</label><div class="chips" id="subs"></div></div>
-    <div><label class="h" for="ch">Scholar / channel</label><select class="in" id="ch"><option value="">All channels</option></select></div>
-    <div><label class="h" for="so">Sort</label><select class="in" id="so"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="ch">By channel</option></select></div>
-  </aside>
+<div class="wrap">
+<nav class="guide" id="guide" aria-label="Topics and channels"></nav>
 
-  <style>
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-  .cd{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-  .th{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:16/9;background:#0b3a46 center/cover no-repeat}
-  .th:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-  .th i{position:absolute;inset:auto 8px 8px auto;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1 Inter,sans-serif;padding:4px 6px;border-radius:4px;font-style:normal;direction:ltr}
-  .th::before{content:"";position:absolute;inset:0;margin:auto;width:52px;height:36px;border-radius:9px;background:rgba(15,76,92,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/22px no-repeat;opacity:.92}
-  .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .tt{margin:0;font-size:15px;line-height:1.6;font-weight:600;direction:auto;text-align:start;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .mt{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute)}
-  .tag{color:var(--band);font-weight:600}
-  :root[data-theme=dark] .tag{color:#7fc4cf}
-  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#7fc4cf}}
-  .pg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
-  .pg button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 12px}
-  .pg button[disabled]{opacity:.4;cursor:default}
-  .empty{padding:40px 10px;text-align:center;color:var(--mute)}
-  </style>
-  <section>
-    <div class="bar"><div id="count">…</div><div id="active"></div></div>
-    <div class="grid" id="grid"></div>
-    <div class="pg" id="pg"></div>
-  </section>
+<style>
+.main{padding:0 24px 40px}
+.chips{position:sticky;top:56px;z-index:10;background:var(--bg);display:flex;gap:12px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chp{flex:none;border:0;border-radius:8px;background:var(--chip);padding:0 12px;height:32px;cursor:pointer;font-weight:500;white-space:nowrap}
+.chp:hover{background:var(--chiph)}
+.chp[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.info{color:var(--mute);margin:4px 0 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.info select{border:1px solid var(--line);background:var(--bg);border-radius:8px;height:36px;padding:0 8px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 16px}
+.card{display:flex;flex-direction:column;gap:12px;cursor:pointer;border-radius:12px}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--chip)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:500;padding:1px 4px;border-radius:4px}
+.dur.live{background:#cc0000}
+.meta{display:flex;gap:12px}
+.tt{margin:0 0 4px;font-size:16px;font-weight:500;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;unicode-bidi:plaintext;text-align:start}
+.sub{color:var(--mute);font-size:14px;line-height:20px}
+.more{display:flex;justify-content:center;margin:32px 0}
+.more button{border:1px solid var(--line);background:var(--bg);border-radius:18px;height:36px;padding:0 16px;cursor:pointer;font-weight:500;color:#065fd4}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+@media(max-width:640px){.main{padding:0 12px 32px}.grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<main class="main" id="homev">
+  <div class="chips" id="chips" role="toolbar" aria-label="Sub-topics"></div>
+  <div class="info"><span id="count">Loading the library… <b id="prog">0 KB</b></span>
+    <label>Sort <select id="so"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="ch">By channel</option></select></label></div>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more"></div>
 </main>
 
 <style>
-dialog{border:0;padding:0;border-radius:12px;width:min(960px,94vw);background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(5,20,24,.75)}
-.pl{aspect-ratio:16/9;background:#000}
-.pl iframe{width:100%;height:100%;border:0;display:block}
-.dh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px}
-.dh p{margin:0;font-weight:600;direction:auto;flex:1 1 300px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
-.btn.p{background:var(--band);border-color:var(--band);color:#fff}
-footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+.watch{display:none;grid-template-columns:minmax(0,1fr) 402px;gap:24px;padding:24px;max-width:1754px}
+body.w .watch{display:grid}
+body.w #homev{display:none}
+.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.wt{font-size:20px;font-weight:700;line-height:28px;margin:12px 0 8px;unicode-bidi:plaintext;text-align:start}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.wch{display:flex;align-items:center;gap:12px}
+.wch b{font-size:16px;font-weight:500;display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:18px;background:var(--chip);font-weight:500;border:0;cursor:pointer}
+.pill:hover{background:var(--chiph)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.desc{background:var(--chip);border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
+.desc b{font-weight:500}
+.side{display:flex;flex-direction:column;gap:8px}
+.rel{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px;cursor:pointer;border-radius:8px}
+.rel .th{border-radius:8px}
+.rel .tt{font-size:14px;line-height:20px}
+.rel .sub{font-size:12px;line-height:18px}
+@media(max-width:1000px){.watch{grid-template-columns:minmax(0,1fr);padding:0 0 24px}.player{border-radius:0}.wbody{padding:0 12px}.side{padding:0 12px}}
 </style>
-<dialog id="dlg">
-  <div class="pl" id="pl"></div>
-  <div class="dh"><p id="dt"></p><a class="btn p" id="yt" target="_blank" rel="noopener">Watch on YouTube</a><button class="btn" id="cl" type="button">Close</button></div>
-</dialog>
-<footer>All videos and their rights belong to their channels. This site is only an index with YouTube's own player, so every view counts on the original channel.</footer>
+<section class="watch" id="watch" aria-label="Watch">
+  <div><div class="player" id="pl"></div>
+    <div class="wbody"><h1 class="wt" id="wt"></h1>
+      <div class="wrow"><div class="wch" id="wch"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" id="yt" target="_blank" rel="noopener"><svg width="20" height="14" viewBox="0 0 30 21"><rect width="30" height="21" rx="5" fill="#ff0000"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>Watch on YouTube</a><button class="pill" id="cp" type="button">Copy link</button></div></div>
+      <div class="desc" id="desc"></div>
+    </div>
+  </div>
+  <aside class="side" id="side" aria-label="Related videos"></aside>
+</section>
+</div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PER=48;
-const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Islamic Rulings)',tasawwuf:'Tasawwuf',other:'Other Talks'};
-const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat (Purity)','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business, Interest & Dealings','وراثت و وصیت':'Inheritance & Wasiyyat','حلال و حرام، لباس و زینت':'Halal & Haram, Dress','عمومی شرعی مسائل':'General rulings & Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':'Murshid & Bay\'at','تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer of the Quran','حدیث و شرحِ حدیث':'Hadith','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks'};
-let D=null,st={cat:'',sub:'',ch:'',q:'',so:'new',p:1};
-try{Object.assign(st,JSON.parse(localStorage.getItem('vl-st')||'{}'),{p:1})}catch(e){}
-const save=()=>{try{localStorage.setItem('vl-st',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so}))}catch(e){}};
-
-// "3y ago" → approximate age in days, for sorting
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',other:'Other talks'};
+const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks'};
+const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z'};
+const COL=['#c2185b','#7b1fa2','#303f9f','#0288d1','#00796b','#689f38','#f57c00','#5d4037','#455a64','#d32f2f','#1976d2','#388e3c'];
+const PER=36;
+let D=null,L=[],shown=0,st={cat:'',sub:'',ch:'',q:'',so:'new'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('vl2')||'{}'),{q:''})}catch(e){}
+const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so}))}catch(e){}};
 const age=d=>{const m=String(d).match(/(\d+)\s*(second|minute|hour|day|week|month|year|sec|min|hr|h|d|w|mo|y)/i);if(!m)return 1e6;const n=+m[1],u=m[2].toLowerCase();return n*(u.startsWith('y')?365:u.startsWith('mo')||u==='month'?30:u.startsWith('w')?7:u.startsWith('d')?1:0.01)};
+const UNIT={y:'year',mo:'month',w:'week',d:'day',h:'hour'};
+const ago=d=>{const m=String(d).match(/^(Streamed\s+)?(\d+)\s*(y|mo|w|d|h)\b/i);if(!m)return String(d);const n=+m[2],u=UNIT[m[3].toLowerCase()];return (m[1]?'Streamed ':'')+n+' '+u+(n===1?'':'s')+' ago'};
+const av=(ci,cls='av')=>{const c=D.channels[ci];const ch=[...c.name.replace(/^(mufti|allama|allaamah|peer|pir|dr|syed)\s+/i,'')][0]||'?';return `<span class="${cls}" style="background:${COL[ci%COL.length]}">${esc(ch.toUpperCase())}</span>`};
+const thumb=v=>`<div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/mqdefault.jpg">${v[7]&&!v[4]?'<span class="dur live">LIVE</span>':v[4]?`<span class="dur">${esc(v[4])}</span>`:''}</div>`;
 
 async function load(){
   const r=await fetch('data.json');const rd=r.body.getReader();const parts=[];let got=0;
@@ -140,53 +157,81 @@ async function load(){
   const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
   D=JSON.parse(new TextDecoder().decode(buf));
   D.v.forEach(v=>{v.a=age(v[3]);v.s=(v[1]+' '+D.channels[v[2]].name).toLowerCase()});
-  const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>a[0].name.localeCompare(b[0].name));
-  $('#ch').insertAdjacentHTML('beforeend',chs.map(([c,i])=>`<option value="${i}">${esc(c.name)} (${c.n})</option>`).join(''));
-  $('#ch').value=st.ch;$('#so').value=st.so;
-  render();
+  D.byId=new Map(D.v.map(v=>[v[0],v]));
+  $('#so').value=st.so;
+  guide();route();
 }
 
-function base(){const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);return D.v.filter(v=>(st.ch===''||v[2]==st.ch)&&q.every(w=>v.s.includes(w)))}
+function guide(){
+  const cc={'':D.v.length};D.v.forEach(v=>cc[v[5]]=(cc[v[5]]||0)+1);
+  const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>b[0].n-a[0].n);
+  $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'?'none':'currentColor'}" stroke="${k==='masail'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`).join('')
+   +`<hr><h4>Scholars &amp; channels</h4>`+chs.map(([c,i])=>`<button class="gi" type="button" data-ch="${i}">${av(i)}<span>${esc(c.name)}</span></button>`).join('')
+   +`<hr><p class="sub" style="padding:0 12px">Every video plays through YouTube's own player, so views count on the original channel.</p>`;
+}
 
-function render(){
-  const b=base();
-  const cnt={'':b.length};b.forEach(v=>cnt[v[5]]=(cnt[v[5]]||0)+1);
-  const cats=[['','All'],...Object.keys(D.catLabel).map(k=>[k,CAT[k]||D.catLabel[k]])];
-  $('#drawers').innerHTML=cats.map(([k,l])=>`<button class="dr" type="button" data-c="${k}" aria-pressed="${st.cat===k}"><b class="ur">${esc(l)}</b><span>${(cnt[k]||0).toLocaleString('en')}</span></button>`).join('');
-  const inCat=b.filter(v=>!st.cat||v[5]===st.cat);
-  const sc={};inCat.forEach(v=>sc[v[6]]=(sc[v[6]]||0)+1);
-  const subs=st.cat?D.subs[st.cat]:Object.keys(sc).sort((a,c)=>sc[c]-sc[a]);
+function filtered(){
+  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return D.v.filter(v=>(st.ch===''||v[2]==st.ch)&&(!st.cat||v[5]===st.cat)&&q.every(w=>v.s.includes(w)));
+}
+
+function home(){
+  const b=filtered();const sc={};b.forEach(v=>sc[v[6]]=(sc[v[6]]||0)+1);
   if(st.sub&&!sc[st.sub])st.sub='';
-  $('#subs').innerHTML=[`<button class="chip" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...subs.filter(s=>sc[s]).map(s=>`<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}<small>${sc[s]}</small></button>`)].join('');
-  let L=inCat.filter(v=>!st.sub||v[6]===st.sub);
+  const subs=(st.cat?D.subs[st.cat]:Object.keys(sc).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
+  $('#chips').innerHTML=[`<button class="chp" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...subs.map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}</button>`)].join('');
+  L=b.filter(v=>!st.sub||v[6]===st.sub);
   if(st.so==='new')L.sort((x,y)=>x.a-y.a);else if(st.so==='old')L.sort((x,y)=>y.a-x.a);else L.sort((x,y)=>x[2]-y[2]||x.a-y.a);
-  const pages=Math.max(1,Math.ceil(L.length/PER));st.p=Math.min(st.p,pages);
-  const P=L.slice((st.p-1)*PER,st.p*PER);
-  $('#count').innerHTML=`<strong>${L.length.toLocaleString('en')}</strong> videos`;
-  $('#grid').innerHTML=P.length?P.map(v=>`<article class="cd"><button class="th" type="button" data-v="${esc(v[0])}" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/mqdefault.jpg')" aria-label="Play: ${esc(v[1])}">${v[4]?`<i>${esc(v[4])}</i>`:''}</button><div class="bd"><h3 class="tt" dir="auto">${esc(v[1])}</h3><div class="mt"><span>${esc(D.channels[v[2]].name)}</span><span class="tag">${esc(SUB[v[6]]||v[6])}</span><span dir="ltr">${esc(v[3])}</span></div></div></article>`).join(''):`<div class="empty">No videos match this selection.</div>`;
-  const pb=[];const add=(n,l=n)=>pb.push(`<button type="button" data-p="${n}" ${n===st.p?'disabled':''}>${l}</button>`);
-  if(pages>1){add(Math.max(1,st.p-1),'‹ Prev');for(let i=Math.max(1,st.p-2);i<=Math.min(pages,st.p+2);i++)add(i);add(Math.min(pages,st.p+1),'Next ›')}
-  $('#pg').innerHTML=pb.join('');
+  const where=[st.ch!==''?D.channels[st.ch].name:'',st.cat?CAT[st.cat]:'',st.q?`“${st.q}”`:''].filter(Boolean).join(' · ');
+  $('#count').innerHTML=`<b style="color:var(--ink)">${L.length.toLocaleString('en')}</b> videos${where?' in '+esc(where):''}`;
+  $('#grid').innerHTML='';shown=0;page();
+  document.querySelectorAll('.gi').forEach(g=>g.setAttribute('aria-current',g.dataset.ch!==undefined?String(String(st.ch)===g.dataset.ch):String(st.cat===g.dataset.c&&st.ch==='')));
   save();
 }
+function card(v){return `<a class="card" href="#v-${esc(v[0])}">${thumb(v)}<div class="meta">${av(v[2])}<div><h3 class="tt" dir="auto">${esc(v[1])}</h3><div class="sub">${esc(D.channels[v[2]].name)}</div><div class="sub">${esc(SUB[v[6]]||v[6])} · ${esc(ago(v[3]))}</div></div></div></a>`}
+function page(){
+  const P=L.slice(shown,shown+PER);shown+=P.length;
+  if(!L.length){$('#grid').innerHTML='<div class="empty">No videos match. Try another word or topic.</div>'}
+  else $('#grid').insertAdjacentHTML('beforeend',P.map(card).join(''));
+  $('#more').innerHTML=shown<L.length?`<button type="button" id="mb">Show more (${(L.length-shown).toLocaleString('en')} left)</button>`:'';
+}
 
-$('#drawers').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(!t||!D)return;st.cat=t.dataset.c;st.sub='';st.p=1;render()});
-$('#subs').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;st.p=1;render()});
-$('#pg').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(!t)return;st.p=+t.dataset.p;render();$('main').scrollIntoView({behavior:'smooth'})});
-let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;st.p=1;render()},200)});
-$('#ch').addEventListener('change',e=>{st.ch=e.target.value;st.p=1;render()});
-$('#so').addEventListener('change',e=>{st.so=e.target.value;render()});
-
-const dlg=$('#dlg');
-$('#grid').addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(!t)return;const v=D.v.find(x=>x[0]===t.dataset.v);
+function watch(id){
+  const v=D.byId.get(id);if(!v){location.hash='';return}
+  document.body.classList.add('w');document.body.classList.remove('open');
   $('#pl').innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v[0])}?autoplay=1&rel=0" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  $('#dt').textContent=v[1];$('#yt').href='https://www.youtube.com/watch?v='+encodeURIComponent(v[0]);dlg.showModal()});
-const close=()=>{dlg.close()};
-$('#cl').addEventListener('click',close);
-dlg.addEventListener('close',()=>{$('#pl').innerHTML=''});
-dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  $('#wt').textContent=v[1];
+  const c=D.channels[v[2]];
+  $('#wch').innerHTML=`${av(v[2])}<div><b>${esc(c.name)}</b><span class="sub">${c.n.toLocaleString('en')} videos here</span></div><button class="pill" type="button" data-goch="${v[2]}">All videos</button>`;
+  $('#yt').href='https://www.youtube.com/watch?v='+encodeURIComponent(v[0]);
+  $('#desc').innerHTML=`<b>${esc(ago(v[3]))}${v[4]?' · '+esc(v[4]):''}</b><br>Topic: ${esc(CAT[v[5]])} › ${esc(SUB[v[6]]||v[6])}`;
+  const same=D.v.filter(x=>x!==v&&x[6]===v[6]&&x[2]===v[2]).slice(0,10);
+  const topic=D.v.filter(x=>x!==v&&x[6]===v[6]&&x[2]!==v[2]).sort(()=>Math.random()-.5).slice(0,10);
+  $('#side').innerHTML=[...same,...topic].sort((a,b)=>a.a-b.a).map(x=>`<a class="rel" href="#v-${esc(x[0])}">${thumb(x)}<div><h3 class="tt" dir="auto">${esc(x[1])}</h3><div class="sub">${esc(D.channels[x[2]].name)}</div><div class="sub">${esc(ago(x[3]))}</div></div></a>`).join('');
+  document.title=v[1]+' – Ahl-e-Sunnat Video Library';
+  scrollTo(0,0);
+}
+function route(){
+  const m=location.hash.match(/^#v-([\w-]{6,})$/);
+  if(m&&D){watch(m[1]);return}
+  document.body.classList.remove('w');$('#pl').innerHTML='';document.title='Ahl-e-Sunnat Video Library';
+  if(D)home();
+}
+const goHome=()=>{if(location.hash)location.hash='';else route()};
 
-load().catch(err=>{$('#drawers').innerHTML='<div class="dr"><b class="ur">Could not load the list</b><span>!</span></div>';console.error(err)});
+$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';document.body.classList.remove('open');goHome()});
+$('#chips').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;home()});
+$('#more').addEventListener('click',e=>{if(e.target.id==='mb')page()});
+$('#so').addEventListener('change',e=>{st.so=e.target.value;home()});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();st.q=$('#q').value;st.sub='';goHome()});
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;if(!document.body.classList.contains('w'))home()},250)});
+$('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:'',ch:'',q:''};$('#q').value='';goHome()});
+$('#menu').addEventListener('click',()=>{if(innerWidth<=1000)document.body.classList.toggle('open');else document.body.classList.toggle('mini')});
+$('#wch').addEventListener('click',e=>{const t=e.target.closest('[data-goch]');if(!t)return;st.ch=t.dataset.goch;st.cat='';st.sub='';goHome()});
+$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#yt').href);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}setTimeout(()=>$('#cp').textContent='Copy link',1500)});
+addEventListener('hashchange',route);
+
+load().catch(err=>{$('#count').textContent='Could not load the video list.';console.error(err)});
 }
 </script>
 </body>
