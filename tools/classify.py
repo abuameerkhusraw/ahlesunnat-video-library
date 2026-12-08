@@ -126,7 +126,31 @@ def main(src, dst):
             cat, sub = classify(t, c["name"])
             rows.append([vid, t, ci, v.get("d", ""), v.get("l", ""), cat, sub, 1 if v.get("k") == "s" else 0])
             channels[ci]["n"] += 1
-    subs = {}
+    # ---- Darsiyat: book-lesson playlists (lesson order kept in column 8) ----
+    main_ids = {r[0] for r in rows}
+    cindex = {c["id"]: i for i, c in enumerate(channels)}
+    dars_titles = []
+    try:
+        dars = json.load(open("dars.json", encoding="utf-8"))
+    except FileNotFoundError:
+        dars = {"pl": [], "av": {}}
+    for pl in dars["pl"]:
+        title = re.sub(r"\s+", " ", pl["t"]).strip()
+        if not pl["vids"]:
+            continue
+        dars_titles.append(title)
+        for v in pl["vids"]:
+            cid = v.get("ch") or "unknown"
+            if cid not in cindex:
+                info = dars.get("av", {}).get(cid, {})
+                cindex[cid] = len(channels)
+                channels.append({"id": cid, "name": (info.get("name") or v.get("cn") or "Unknown").strip(), "n": 0, "av": info.get("av", "")})
+            ci = cindex[cid]
+            dup = 1 if v["id"] in main_ids else 0
+            rows.append([v["id"], v.get("t", ""), ci, "", v.get("l", ""), "darsiyat", title, 0, v.get("o", 0), dup])
+            channels[ci]["n"] += 1
+    CAT_LABEL["darsiyat"] = "درسیات"
+    subs = {"darsiyat": dars_titles}
     for cat, sub, _ in RULES:
         subs.setdefault(cat, [])
         if sub not in subs[cat]:

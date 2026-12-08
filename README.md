@@ -1,10 +1,11 @@
-# Ahl-e-Sunnat Video Library
+# Ahl-e-Sunnat Videos — by Abu Ameer Khusraw
 
 A free, static index of videos by trusted Ahl-e-Sunnat scholars, arranged by topic:
 
 - **Aqaid-e-Ahlesunnat** (beliefs)
 - **Masail-e-Shariyya** (fiqh rulings)
 - **Tasawwuf** (sound Sufism)
+- **Darsiyat** (lessons on classical books, in lesson order, from saved playlists)
 - Other talks (tafseer, hadith, seerah/history, general bayans)
 
 Nothing is downloaded or re-uploaded. Each video plays through YouTube's own embedded player (or opens on YouTube), so views count on the original channel.
