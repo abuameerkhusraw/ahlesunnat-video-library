@@ -184,6 +184,7 @@ body.w #homev{display:none}
     <div class="wbody"><h1 class="wt" id="wt"></h1>
       <div class="wrow"><div class="wch" id="wch"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" id="yt" target="_blank" rel="noopener"><svg width="20" height="14" viewBox="0 0 30 21"><rect width="30" height="21" rx="5" fill="#ff0000"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>Watch on YouTube</a><button class="pill" id="cp" type="button">Copy link</button></div></div>
       <div class="desc" id="desc"></div>
+      <section id="cmts"></section>
     </div>
   </div>
   <aside class="side" id="side" aria-label="Related videos"></aside>
@@ -216,6 +217,7 @@ dialog.sd::backdrop{background:rgba(0,0,0,.5)}
     <div class="row"><button class="pill" type="button" id="scl">Cancel</button><button class="pill ok" type="submit" id="sgo">Send suggestion</button></div>
   </form>
 </dialog>
+<script src="comments.js"></script>
 <script>
 {
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMHxSbaD4uugoSEsAv5TWUCbJ5fkqRNwH_mVvBJMP6kUCeqA/formResponse';
@@ -245,6 +247,8 @@ const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ
 const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',duroos:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13'};
 const COL=['#c2185b','#7b1fa2','#303f9f','#0288d1','#00796b','#689f38','#f57c00','#5d4037','#455a64','#d32f2f','#1976d2','#388e3c'];
 const PER=36;
+const KINDS=['fann','channel','title','play','remove','other'];
+document.addEventListener('click',e=>{if(e.target.closest('[data-bqc]')){e.preventDefault();window.BasiqaComments&&BasiqaComments.open({site:'videos',page:'home',title:'Ahl-e-Sunnat Video Library',url:location.origin+location.pathname,lang:'en',kinds:KINDS})}});
 let D=null,L=[],shown=0,st={cat:'',sub:'',ch:'',q:'',so:'new',fann:''};
 try{Object.assign(st,JSON.parse(localStorage.getItem('vl2')||'{}'),{q:''})}catch(e){}
 const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so,fann:st.fann}))}catch(e){}};
@@ -272,7 +276,7 @@ function guide(){
   const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>b[0].n-a[0].n);
   $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'||k==='darsiyat'?'none':'currentColor'}" stroke="${k==='masail'||k==='darsiyat'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`).join('')
    +`<hr><h4>Scholars &amp; channels</h4>`+chs.map(([c,i])=>`<button class="gi" type="button" data-ch="${i}">${av(i)}<span>${esc(c.name)}</span></button>`).join('')
-   +`<hr><div class="brand"><a href="#" data-suggest style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#0b6e3c;color:#fff;align-self:flex-start;margin-bottom:8px">+ Suggest a channel</a><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span>${D.updated?`<span>New videos are added daily. Last updated: ${esc(D.updated)}</span>`:''}</div>`;
+   +`<hr><div class="brand"><a href="#" data-suggest style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#0b6e3c;color:#fff;align-self:flex-start;margin-bottom:8px">+ Suggest a channel</a><a href="#" data-bqc style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);align-self:flex-start;margin-bottom:8px">✎ Comments &amp; suggestions</a><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span>${D.updated?`<span>New videos are added daily. Last updated: ${esc(D.updated)}</span>`:''}</div>`;
 }
 
 function filtered(){
@@ -331,6 +335,7 @@ function watch(id,les){
   $('#yt').lastChild.textContent=isFb?'Watch on Facebook':'Watch on YouTube';
   $('#yt svg rect').setAttribute('fill',isFb?'#0866ff':'#ff0000');
   $('#desc').innerHTML=`<b>${esc(ago(v[3]))}${v[4]?' · '+esc(v[4]):''}</b><br>${v[5]==='darsiyat'?'Book':'Topic'}: <button class="tl" type="button" data-gocat="${esc(v[5])}">${esc(CAT[v[5]]||v[5])}</button>${v[5]==='darsiyat'?` › <button class="tl" type="button" data-gocat="darsiyat" data-gofann="${esc(bf(v[6]))}">${esc(SUB[bf(v[6])]||bf(v[6]))}</button>`:''} › <button class="tl" type="button" data-gocat="${esc(v[5])}" data-gosub="${esc(v[6])}" dir="auto">${esc(SUB[v[6]]||v[6])}</button>`;
+  if(window.BasiqaComments)BasiqaComments.mount($('#cmts'),{site:'videos',page:'video:'+v[0],title:v[1]+' ('+c.name+')',url:location.href,lang:'en',kinds:KINDS});
   if(v[5]==='darsiyat'){const ls=D.v.filter(x=>x[5]==='darsiyat'&&x[6]===v[6]).sort((a,b)=>a[8]-b[8]);
     $('#side').innerHTML=`<div class="desc" style="margin:0 0 8px"><b dir="auto">${esc(v[6])}</b><br>Lesson ${ls.indexOf(v)+1} of ${ls.length}</div>`+ls.map((x,i)=>`<a class="rel ls${x===v?' now':''}" href="${esc(href(x))}"><span class="lno">${x===v?'▶':i+1}</span>${thumb(x)}<div><h3 class="tt" dir="auto">${esc(x[1])}</h3><div class="sub">${esc(D.channels[x[2]].name)}</div></div></a>`).join('');
     document.title=v[1]+' – Ahl-e-Sunnat Videos';scrollTo(0,0);setTimeout(()=>document.querySelector('.rel.now')?.scrollIntoView({block:'nearest'}),50);return}
