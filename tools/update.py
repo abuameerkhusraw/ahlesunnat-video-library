@@ -50,11 +50,13 @@ def main():
     main_ids = {r[0] for r in rows if r[5] != "darsiyat"}
     added = 0
     new_rows = []
+    blocked = set(d.get("blocked", []))
 
     # 1) channels
     for ci, c in enumerate(d["channels"]):
         cid = c["id"]
-        if not cid.startswith("UC"):
+        # only channels on the approved list; owners of single darsiyat lessons are not followed
+        if not cid.startswith("UC") or not c.get("core") or cid in blocked:
             continue
         for v in feed("channel_id", cid):
             if v["id"] in main_ids or v["short"] or not v["t"] or EXCLUDE.search(v["t"]):
@@ -74,7 +76,9 @@ def main():
             continue
         order = max(r[8] for r in lessons)
         items = feed("playlist_id", plid)
-        fresh = [v for v in items if (title, v["id"]) not in dars_have and v["t"]]
+        book_channels = {d["channels"][r[2]]["id"] for r in lessons}
+        # a new lesson must come from a channel already teaching this book (keeps stray clips out)
+        fresh = [v for v in items if (title, v["id"]) not in dars_have and v["t"] and v["ch"] in book_channels and v["ch"] not in blocked]
         for v in reversed(fresh):  # feed is newest first
             ci = cindex.get(v["ch"], lessons[0][2])
             order += 1

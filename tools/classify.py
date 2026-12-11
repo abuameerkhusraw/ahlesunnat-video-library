@@ -98,6 +98,7 @@ def classify(title, chname):
     return ("other", "اصلاحی و عمومی بیانات")
 
 
+BLOCKED_NAMES = {"Aaj Tak", "The Lallantop", "Md Saad Afaqui", "Hi-Tech Islamic Naat", "Terus Sinau"}  # stray clips found inside lesson playlists
 DROP_CHANNELS = {"UCBuG_JVjYjkMaswf_kb6B9w"}  # "Tasawwuf" channel: qawwali, not bayanat
 AVATARS = {}
 
@@ -115,7 +116,7 @@ def main(src, dst):
         if cid in DROP_CHANNELS:
             continue
         ci = len(channels)
-        channels.append({"id": cid, "name": c["name"].strip(), "n": 0, "av": AVATARS.get(cid, "")})
+        channels.append({"id": cid, "name": c["name"].strip(), "n": 0, "av": AVATARS.get(cid, ""), "core": 1})
         for v in c["vids"]:
             vid, t = v.get("id"), (v.get("t") or "").strip()
             if not vid or not t or vid in seen:
@@ -168,8 +169,10 @@ def main(src, dst):
             if cid not in cindex:
                 info = dars.get("av", {}).get(cid, {})
                 cindex[cid] = len(channels)
-                channels.append({"id": cid, "name": (info.get("name") or v.get("cn") or "Unknown").strip(), "n": 0, "av": info.get("av", "")})
+                channels.append({"id": cid, "name": (info.get("name") or v.get("cn") or "Unknown").strip(), "n": 0, "av": info.get("av", ""), "core": 0})
             ci = cindex[cid]
+            if channels[ci]["name"] in BLOCKED_NAMES:
+                continue
             dup = 1 if v["id"] in main_ids else 0
             rows.append([v["id"], v.get("t", ""), ci, "", v.get("l", ""), "darsiyat", title, 0, v.get("o", 0), dup])
             channels[ci]["n"] += 1
