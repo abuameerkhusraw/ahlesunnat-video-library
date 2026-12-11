@@ -3,7 +3,7 @@
 Input: raw.json  {channelId: {name, vids:[{id,t,d,l,k}]}}
 Output: site/data.json  {channels:[...], cats:{...}, v:[[id,title,ch,date,len,cat,sub],...]}
 """
-import json, re, sys
+import json, os, re, sys
 
 # (category, sub-category, [keywords])  -- matched case-insensitively on the title
 RULES = [
@@ -181,6 +181,14 @@ def main(src, dst):
             subs[cat].append(sub)
     subs["other"].append("اصلاحی و عمومی بیانات")
     import datetime
+    try:
+        from fix_dates import to_date
+    except ImportError:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ahlesunnat-video-library", "tools"))
+        from fix_dates import to_date
+    for r in rows:  # store real dates, not "x days ago"
+        if r[3] and not re.match(r"^\d{4}-\d\d-\d\d$", str(r[3])):
+            r[3] = to_date(str(r[3])) or r[3]
     out = {"channels": channels, "catLabel": CAT_LABEL, "subs": subs, "plids": plids, "updated": datetime.date.today().isoformat(), "v": rows}
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
