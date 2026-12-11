@@ -22,4 +22,6 @@ Nothing is downloaded or re-uploaded. Each video plays through YouTube's own emb
 2. Run `python3 tools/classify.py raw.json data.json`.
 3. Commit and push; GitHub Pages republishes automatically.
 
+To add a channel or a darsiyat playlist later, list it under `pending` in `data.json` (`{"kind": "channel", "id": "UC..."}` or `{"kind": "playlist", "id": "PL...", "book": "Book name"}`). The daily workflow then fetches its full video list once with `tools/backfill.py` (yt-dlp) and follows it from then on. Removed channels go in `blocked` so they never come back.
+
 Topic sorting is keyword-based, so some videos may land in the wrong section; fix by editing the keyword lists in `tools/classify.py`.

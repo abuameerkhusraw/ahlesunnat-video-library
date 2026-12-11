@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/update.yml"
       - "tools/update.py"
+      - "tools/backfill.py"
 
 permissions:
   contents: write
@@ -24,6 +25,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Fetch full video lists of newly added channels and playlists
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('data.json')).get('pending') else 1)"; then
+            pip install -q -U yt-dlp
+            python3 tools/backfill.py
+          else
+            echo "Nothing pending"
+          fi
       - name: Fetch new uploads
         run: python3 tools/update.py
       - name: Commit if anything changed
