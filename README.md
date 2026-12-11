@@ -27,3 +27,5 @@ To add a channel or a darsiyat playlist later, list it under `pending` in `data.
 Topic sorting is keyword-based, so some videos may land in the wrong section; fix by editing the keyword lists in `tools/classify.py`.
 
 Lessons by subject: a video whose title names a classical book and looks like a lesson (for example "Noor-ul-Idah Lesson 12") goes to the category `duroos`, with its subject (فن) as the sub-category. Darsiyat books are grouped by subject through `fann` in `data.json` (`{book name: subject}`). The rules are in `tools/fann.py`; new videos and new books are sorted by them automatically. To move a book to another subject, change its entry in `fann`.
+
+Facebook reels: their thumbnails are stored in `thumbs/fb/` because Facebook's image links expire. After adding reels, run the "Facebook reel thumbnails" workflow (Actions tab) to fetch the missing ones; reels without a saved picture show their title on a coloured card.

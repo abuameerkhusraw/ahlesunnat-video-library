@@ -1,5 +1,4 @@
-"""Save thumbnails for the Facebook reels in data.json as small JPEGs in thumbs/fb/<videoId>.jpg,
-plus each Facebook page's profile picture as thumbs/fb/page_<pageId>.jpg.
+"""Save thumbnails for the Facebook reels in data.json as small JPEGs in thumbs/fb/<videoId>.jpg.
 
 Facebook's own image links expire after a few days, so the pictures are stored in the repository
 and the site loads them from there. Runs on GitHub Actions (needs yt-dlp and Pillow):
@@ -53,15 +52,6 @@ def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     os.makedirs(OUT, exist_ok=True)
     d = json.load(open("data.json", encoding="utf-8"))
-    for c in d["channels"]:
-        if c.get("fb"):
-            path = f"{OUT}/page_{c['fb']}.jpg"
-            if not os.path.exists(path):
-                try:
-                    save(f"https://graph.facebook.com/{c['fb']}/picture?type=large", path, 176)
-                    print(f"page picture saved: {c['name']}")
-                except Exception as e:  # noqa: BLE001
-                    print(f"page picture failed: {c['name']}: {e}")
     ids = []
     for r in d["v"]:
         if len(r) > 10 and r[10] == "fb":

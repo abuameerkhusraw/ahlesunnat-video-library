@@ -133,6 +133,9 @@ body.mini .guide{display:none}
 .dur.live{background:#cc0000}
 .fbt{background:linear-gradient(150deg,#0b6e3c,#0866ff);display:flex;align-items:center;justify-content:center;padding:14px 18px;text-align:center}
 .fbt-t{color:#fff;font-weight:500;font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:"Noto Naskh Arabic",Roboto,sans-serif}
+.fbt img{position:absolute;inset:0;width:100%;height:100%}
+.fbt .fbbg{object-fit:cover;filter:blur(14px) brightness(.65);transform:scale(1.2)}
+.fbt .fbim{object-fit:contain}
 .fbt-b{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px}
 .player.fbp{background:#000;display:flex;align-items:center;justify-content:center}
 .player.fbp iframe{border:0}
@@ -249,7 +252,7 @@ const age=d=>{const iso=String(d).match(/^(\d{4})-(\d\d)-(\d\d)/);if(iso)return 
 const UNIT={y:'year',mo:'month',w:'week',d:'day',h:'hour'};
 const ago=d=>{if(/^\d{4}-\d\d-\d\d/.test(String(d))){const n=Math.floor(age(d));if(n<1)return 'Today';if(n<7)return n+(n===1?' day':' days')+' ago';if(n<30){const w=Math.floor(n/7);return w+(w===1?' week':' weeks')+' ago'}if(n<365){const mo=Math.floor(n/30);return mo+(mo===1?' month':' months')+' ago'}const y=Math.floor(n/365);return y+(y===1?' year':' years')+' ago'}const m=String(d).match(/^(Streamed\s+)?(\d+)\s*(y|mo|w|d|h)\b/i);if(!m)return String(d);const n=+m[2],u=UNIT[m[3].toLowerCase()];return (m[1]?'Streamed ':'')+n+' '+u+(n===1?'':'s')+' ago'};
 const av=(ci,cls='av')=>{const c=D.channels[ci];const ch=[...c.name.replace(/^(mufti|allama|allaamah|peer|pir|dr|syed)\s+/i,'')][0]||'?';const img=c.av&&/^https:\/\/yt\d\.(ggpht|googleusercontent)\.com\//.test(c.av)?`<img src="${esc(c.av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';return `<span class="${cls}" style="background:${COL[ci%COL.length]}">${esc(ch.toUpperCase())}${img}</span>`};
-const fbThumb=v=>`<div class="th fbt"><span class="fbt-t" dir="auto">${esc(v[1].slice(0,90))}</span><span class="fbt-b">f Reel</span></div>`;
+const fbThumb=v=>{const src='thumbs/fb/'+encodeURIComponent(v[0].slice(3))+'.jpg';return `<div class="th fbt"><span class="fbt-t" dir="auto">${esc(v[1].slice(0,90))}</span><img class="fbbg" loading="lazy" alt="" src="${src}" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())"><img class="fbim" loading="lazy" alt="" src="${src}" onerror="this.remove()"><span class="fbt-b">f Reel</span></div>`};
 const thumb=v=>v[10]==='fb'?fbThumb(v):`<div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/mqdefault.jpg">${v[7]&&!v[4]?'<span class="dur live">LIVE</span>':v[4]?`<span class="dur">${esc(v[4])}</span>`:''}</div>`;
 
 async function load(){

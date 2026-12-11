@@ -1,6 +1,6 @@
 // Service worker: keeps the app shell and the video index available offline-first,
 // and refreshes them from the network in the background.
-const CACHE = 'asv-v7';
+const CACHE = 'asv-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.png'];
 
 self.addEventListener('install', e => {

@@ -23,7 +23,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -U yt-dlp pillow
-      - run: python3 tools/fb_thumbs.py "${{ github.event.inputs.limit }}"
+      - run: python3 tools/fb_thumbs.py "$LIMIT"
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
       - name: Commit new pictures
         run: |
           git add thumbs
