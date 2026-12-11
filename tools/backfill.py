@@ -27,7 +27,10 @@ def ytdlp(url):
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     if not r.stdout.strip():
         raise RuntimeError((r.stderr or "no output").strip()[-400:])
-    return json.loads(r.stdout)
+    info = json.loads(r.stdout)
+    if not isinstance(info, dict):
+        raise RuntimeError((r.stderr or "empty result").strip()[-400:])
+    return info
 
 
 def length(sec):
@@ -88,12 +91,14 @@ def do_channel(d, item, main_ids):
         try:
             got = ytdlp(f"https://www.youtube.com/channel/{cid}/{tab}")
         except Exception as ex:
-            if tab == "videos":
-                raise
             print(f"  {cid}/{tab}: {ex}")
             continue
         info = info or got
         vids += [(e, tab == "streams") for e in entries(got)]
+    if not vids:  # channel without those tabs: read the whole channel page (shorts are skipped below)
+        got = ytdlp(f"https://www.youtube.com/channel/{cid}")
+        info = info or got
+        vids = [(e, False) for e in entries(got)]
     if not vids:
         raise RuntimeError("no videos found")
     name = (info.get("channel") or info.get("uploader") or info.get("title") or cid).removesuffix(" - Videos")
