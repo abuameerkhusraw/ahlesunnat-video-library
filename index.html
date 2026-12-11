@@ -167,6 +167,8 @@ body.w #homev{display:none}
 .pill.dark{background:var(--ink);color:var(--bg)}
 .desc{background:var(--chip);border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
 .desc b{font-weight:500}
+.tl{background:none;border:0;padding:0;font:inherit;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tl:hover{opacity:.8}
 .side{display:flex;flex-direction:column;gap:8px}
 .rel{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px;cursor:pointer;border-radius:8px}
 .rel .th{border-radius:8px}
@@ -325,7 +327,7 @@ function watch(id,les){
   $('#yt').href=isFb?fbUrl:'https://www.youtube.com/watch?v='+encodeURIComponent(v[0]);
   $('#yt').lastChild.textContent=isFb?'Watch on Facebook':'Watch on YouTube';
   $('#yt svg rect').setAttribute('fill',isFb?'#0866ff':'#ff0000');
-  $('#desc').innerHTML=`<b>${esc(ago(v[3]))}${v[4]?' · '+esc(v[4]):''}</b><br>${v[5]==='darsiyat'?'Book':'Topic'}: ${esc(CAT[v[5]])} › <span dir="auto">${esc(SUB[v[6]]||v[6])}</span>`;
+  $('#desc').innerHTML=`<b>${esc(ago(v[3]))}${v[4]?' · '+esc(v[4]):''}</b><br>${v[5]==='darsiyat'?'Book':'Topic'}: <button class="tl" type="button" data-gocat="${esc(v[5])}">${esc(CAT[v[5]]||v[5])}</button>${v[5]==='darsiyat'?` › <button class="tl" type="button" data-gocat="darsiyat" data-gofann="${esc(bf(v[6]))}">${esc(SUB[bf(v[6])]||bf(v[6]))}</button>`:''} › <button class="tl" type="button" data-gocat="${esc(v[5])}" data-gosub="${esc(v[6])}" dir="auto">${esc(SUB[v[6]]||v[6])}</button>`;
   if(v[5]==='darsiyat'){const ls=D.v.filter(x=>x[5]==='darsiyat'&&x[6]===v[6]).sort((a,b)=>a[8]-b[8]);
     $('#side').innerHTML=`<div class="desc" style="margin:0 0 8px"><b dir="auto">${esc(v[6])}</b><br>Lesson ${ls.indexOf(v)+1} of ${ls.length}</div>`+ls.map((x,i)=>`<a class="rel ls${x===v?' now':''}" href="${esc(href(x))}"><span class="lno">${x===v?'▶':i+1}</span>${thumb(x)}<div><h3 class="tt" dir="auto">${esc(x[1])}</h3><div class="sub">${esc(D.channels[x[2]].name)}</div></div></a>`).join('');
     document.title=v[1]+' – Ahl-e-Sunnat Videos';scrollTo(0,0);setTimeout(()=>document.querySelector('.rel.now')?.scrollIntoView({block:'nearest'}),50);return}
@@ -361,6 +363,7 @@ let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{
 $('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:'',ch:'',q:'',fann:''};$('#q').value='';goHome()});
 $('#menu').addEventListener('click',()=>{if(innerWidth<=1000)document.body.classList.toggle('open');else document.body.classList.toggle('mini')});
 $('#wch').addEventListener('click',e=>{const t=e.target.closest('[data-goch]');if(!t)return;st.ch=t.dataset.goch;st.cat='';st.sub='';goHome()});
+$('#desc').addEventListener('click',e=>{const t=e.target.closest('[data-gocat]');if(!t)return;st={...st,cat:t.dataset.gocat,sub:t.dataset.gosub||'',fann:t.dataset.gofann||'',ch:'',q:''};$('#q').value='';goHome();scrollTo(0,0)});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#yt').href);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}setTimeout(()=>$('#cp').textContent='Copy link',1500)});
 addEventListener('hashchange',route);
 // On phones, turn to landscape when a YouTube video goes full screen, and back when it leaves
