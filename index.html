@@ -251,7 +251,7 @@ const fbThumb=v=>`<div class="th fbt"><span class="fbt-t" dir="auto">${esc(v[1].
 const thumb=v=>v[10]==='fb'?fbThumb(v):`<div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/mqdefault.jpg">${v[7]&&!v[4]?'<span class="dur live">LIVE</span>':v[4]?`<span class="dur">${esc(v[4])}</span>`:''}</div>`;
 
 async function load(){
-  const r=await fetch('data.json');const rd=r.body.getReader();const parts=[];let got=0;
+  const r=await fetch('data.json',{cache:'no-cache'});const rd=r.body.getReader();const parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#prog').textContent=Math.round(got/1024)+' KB';const tot=+r.headers.get('content-length')||7800000;$('#sbar').style.width=Math.min(100,got/tot*100)+'%'}
   const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
   D=JSON.parse(new TextDecoder().decode(buf));
