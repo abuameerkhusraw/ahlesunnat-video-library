@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from classify import classify, EXCLUDE  # noqa: E402
+from fann import book_fann  # noqa: E402
 
 DATA = "data.json"
 
@@ -140,6 +141,8 @@ def do_playlist(d, item, main_ids):
     if book not in d["subs"]["darsiyat"]:
         d["subs"]["darsiyat"].append(book)
     d.setdefault("plids", {})[book] = item["id"]
+    if book not in d.setdefault("fann", {}):
+        d["fann"][book] = book_fann(book, [r[1] for r in rows])
     print(f"  playlist {book}: {len(rows)} lessons")
     return rows
 

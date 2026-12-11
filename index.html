@@ -235,14 +235,14 @@ document.getElementById('sform').addEventListener('submit',async e=>{
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',darsiyat:'Darsiyat (Book lessons)',other:'Other talks'};
-const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks'};
-const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13'};
+const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',duroos:'Lessons by subject',darsiyat:'Darsiyat (Book lessons)',other:'Other talks'};
+const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith talks','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks','تفسیر و علوم القرآن':'Tafseer & Uloom-ul-Quran','حدیث':'Hadith','اصولِ حدیث':'Usool-e-Hadith','فقہ':'Fiqh','اصولِ فقہ و افتاء':'Usool-e-Fiqh & Ifta','فرائض و میراث':'Faraiz & Meeras','عقائد و علمِ کلام':'Aqaid & Ilm-ul-Kalam','تصوف':'Tasawwuf','سیرت':'Seerah','صرف، نحو و عربی زبان':'Sarf, Nahw & Arabic','منطق، فلسفہ و مناظرہ':'Mantiq, Falsafa & Munazara','ادب و بلاغت':'Adab & Balaghat','متفرق':'Miscellaneous'};
+const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',duroos:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13'};
 const COL=['#c2185b','#7b1fa2','#303f9f','#0288d1','#00796b','#689f38','#f57c00','#5d4037','#455a64','#d32f2f','#1976d2','#388e3c'];
 const PER=36;
-let D=null,L=[],shown=0,st={cat:'',sub:'',ch:'',q:'',so:'new'};
+let D=null,L=[],shown=0,st={cat:'',sub:'',ch:'',q:'',so:'new',fann:''};
 try{Object.assign(st,JSON.parse(localStorage.getItem('vl2')||'{}'),{q:''})}catch(e){}
-const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so,fann:st.fann}))}catch(e){}};
 const age=d=>{const iso=String(d).match(/^(\d{4})-(\d\d)-(\d\d)/);if(iso)return Math.max(0,(Date.now()-new Date(+iso[1],iso[2]-1,+iso[3]))/864e5);const m=String(d).match(/(\d+)\s*(second|minute|hour|day|week|month|year|sec|min|hr|h|d|w|mo|y)/i);if(!m)return 1e6;const n=+m[1],u=m[2].toLowerCase();return n*(u.startsWith('y')?365:u.startsWith('mo')||u==='month'?30:u.startsWith('w')?7:u.startsWith('d')?1:0.01)};
 const UNIT={y:'year',mo:'month',w:'week',d:'day',h:'hour'};
 const ago=d=>{if(/^\d{4}-\d\d-\d\d/.test(String(d))){const n=Math.floor(age(d));if(n<1)return 'Today';if(n<7)return n+(n===1?' day':' days')+' ago';if(n<30){const w=Math.floor(n/7);return w+(w===1?' week':' weeks')+' ago'}if(n<365){const mo=Math.floor(n/30);return mo+(mo===1?' month':' months')+' ago'}const y=Math.floor(n/365);return y+(y===1?' year':' years')+' ago'}const m=String(d).match(/^(Streamed\s+)?(\d+)\s*(y|mo|w|d|h)\b/i);if(!m)return String(d);const n=+m[2],u=UNIT[m[3].toLowerCase()];return (m[1]?'Streamed ':'')+n+' '+u+(n===1?'':'s')+' ago'};
@@ -275,11 +275,15 @@ function filtered(){
   return D.v.filter(v=>(st.ch===''||v[2]==st.ch)&&(st.cat?v[5]===st.cat:!v[9])&&q.every(w=>v.s.includes(w)));
 }
 
+const bf=k=>(D.fann&&D.fann[k])||'متفرق';
+const fo=()=>D.fannOrder||[...new Set(Object.values(D.fann||{}))];
 function home(){
   const b=filtered();const sc={};b.forEach(v=>sc[v[6]]=(sc[v[6]]||0)+1);
   if(st.sub&&!sc[st.sub])st.sub='';
   const dset=new Set(D.subs.darsiyat||[]);const subs=(st.cat?D.subs[st.cat]:Object.keys(sc).filter(k=>!dset.has(k)).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
-  $('#chips').innerHTML=[`<button class="chp" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...subs.map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}</button>`)].join('');
+  if(st.cat==='darsiyat'){const fc={};subs.forEach(k=>{const f=bf(k);fc[f]=(fc[f]||0)+1});if(st.fann&&!fc[st.fann])st.fann='';const cur=st.sub?bf(st.sub):st.fann;
+    $('#chips').innerHTML=[`<button class="chp" type="button" data-f="" aria-pressed="${!cur}">All books</button>`,...fo().filter(f=>fc[f]).map(f=>`<button class="chp" type="button" data-f="${esc(f)}" aria-pressed="${cur===f}">${esc(SUB[f]||f)} (${fc[f]})</button>`)].join('')}
+  else $('#chips').innerHTML=[`<button class="chp" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...subs.map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}</button>`)].join('');
   L=b.filter(v=>!st.sub||v[6]===st.sub);
   if(st.cat==='darsiyat'&&!st.sub&&!st.q){books(b);return}
   if(st.cat==='darsiyat'&&st.sub)L.sort((x,y)=>x[8]-y[8]);else if(st.so==='new')L.sort((x,y)=>x.a-y.a);else if(st.so==='old')L.sort((x,y)=>y.a-x.a);else L.sort((x,y)=>x[2]-y[2]||x.a-y.a);
@@ -291,10 +295,11 @@ function home(){
 }
 function books(b){
   const g={};b.forEach(v=>{(g[v[6]]=g[v[6]]||[]).push(v)});
-  const order=D.subs.darsiyat.filter(k=>g[k]);
-  $('#count').innerHTML=`<b style="color:var(--ink)">${order.length}</b> books · ${b.length.toLocaleString('en')} lessons`;
+  const order=D.subs.darsiyat.filter(k=>g[k]&&(!st.fann||bf(k)===st.fann));
+  $('#count').innerHTML=`<b style="color:var(--ink)">${order.length}</b> books · ${order.reduce((n,k)=>n+g[k].length,0).toLocaleString('en')} lessons${st.fann?' in '+esc(SUB[st.fann]||st.fann):''}`;
   $('#grid').innerHTML='';$('#more').innerHTML='';
-  $('#grid').insertAdjacentHTML('beforeend',`<div class="pls" style="grid-column:1/-1">${order.map(k=>{const vs=g[k].sort((x,y)=>x[8]-y[8]);const f=vs[0];return `<button class="plc" type="button" data-s="${esc(k)}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(f[0])}/mqdefault.jpg"><span class="cnt">▶ ${vs.length} lessons</span></div><div class="meta">${av(f[2])}<div><h3 class="tt" dir="auto">${esc(k)}</h3><div class="sub">${esc(D.channels[f[2]].name)}</div><div class="sub">View full course</div></div></div></button>`}).join('')}</div>`);
+  const groups=st.fann?[[st.fann,order]]:fo().map(f=>[f,order.filter(k=>bf(k)===f)]).filter(x=>x[1].length);
+  groups.forEach(([f,ks])=>$('#grid').insertAdjacentHTML('beforeend',`${st.fann?'':`<h3 class="fhd" style="grid-column:1/-1;margin:14px 0 0;font-size:17px" dir="auto">${esc(SUB[f]||f)} <span dir="rtl" style="color:var(--mute);font-weight:400">· ${esc(f)} · ${ks.length}</span></h3>`}<div class="pls" style="grid-column:1/-1">${ks.map(k=>{const vs=g[k].sort((x,y)=>x[8]-y[8]);const f=vs[0];return `<button class="plc" type="button" data-s="${esc(k)}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(f[0])}/mqdefault.jpg"><span class="cnt">▶ ${vs.length} lessons</span></div><div class="meta">${av(f[2])}<div><h3 class="tt" dir="auto">${esc(k)}</h3><div class="sub">${esc(D.channels[f[2]].name)}</div><div class="sub">View full course</div></div></div></button>`}).join('')}</div>`));
   document.querySelectorAll('.gi').forEach(g=>g.setAttribute('aria-current',String(g.dataset.c==='darsiyat')));
   save();
 }
@@ -338,7 +343,7 @@ function route(){
 }
 const goHome=()=>{if(location.hash)location.hash='';else route()};
 
-$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';document.body.classList.remove('open');goHome()});
+$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';st.fann='';document.body.classList.remove('open');goHome()});
 $('#grid').addEventListener('click',e=>{const t=e.target.closest('.plc');if(!t)return;st.sub=t.dataset.s;home();scrollTo(0,0)});
 const chips=$('#chips');
 const arrows=()=>{$('#cl1').hidden=chips.scrollLeft<4;$('#cr1').hidden=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-4};
@@ -348,12 +353,12 @@ new MutationObserver(()=>{chips.scrollLeft=0;arrows()}).observe(chips,{childList
 $('#cl1').addEventListener('click',()=>chips.scrollBy({left:-Math.max(200,chips.clientWidth*.7)}));
 $('#cr1').addEventListener('click',()=>chips.scrollBy({left:Math.max(200,chips.clientWidth*.7)}));
 chips.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&chips.scrollWidth>chips.clientWidth){e.preventDefault();chips.scrollLeft+=e.deltaY}},{passive:false});
-$('#chips').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;home()});
+$('#chips').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){st.fann=f.dataset.f;st.sub='';home();return}const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;home()});
 $('#more').addEventListener('click',e=>{if(e.target.id==='mb')page()});
 $('#so').addEventListener('change',e=>{st.so=e.target.value;home()});
 $('#sf').addEventListener('submit',e=>{e.preventDefault();st.q=$('#q').value;st.sub='';goHome()});
 let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;if(!document.body.classList.contains('w'))home()},250)});
-$('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:'',ch:'',q:''};$('#q').value='';goHome()});
+$('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:'',ch:'',q:'',fann:''};$('#q').value='';goHome()});
 $('#menu').addEventListener('click',()=>{if(innerWidth<=1000)document.body.classList.toggle('open');else document.body.classList.toggle('mini')});
 $('#wch').addEventListener('click',e=>{const t=e.target.closest('[data-goch]');if(!t)return;st.ch=t.dataset.goch;st.cat='';st.sub='';goHome()});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#yt').href);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}setTimeout(()=>$('#cp').textContent='Copy link',1500)});

@@ -25,3 +25,5 @@ Nothing is downloaded or re-uploaded. Each video plays through YouTube's own emb
 To add a channel or a darsiyat playlist later, list it under `pending` in `data.json` (`{"kind": "channel", "id": "UC..."}` or `{"kind": "playlist", "id": "PL...", "book": "Book name"}`). The daily workflow then fetches its full video list once with `tools/backfill.py` (yt-dlp) and follows it from then on. Removed channels go in `blocked` so they never come back.
 
 Topic sorting is keyword-based, so some videos may land in the wrong section; fix by editing the keyword lists in `tools/classify.py`.
+
+Lessons by subject: a video whose title names a classical book and looks like a lesson (for example "Noor-ul-Idah Lesson 12") goes to the category `duroos`, with its subject (فن) as the sub-category. Darsiyat books are grouped by subject through `fann` in `data.json` (`{book name: subject}`). The rules are in `tools/fann.py`; new videos and new books are sorted by them automatically. To move a book to another subject, change its entry in `fann`.

@@ -5,6 +5,9 @@ Output: site/data.json  {channels:[...], cats:{...}, v:[[id,title,ch,date,len,ca
 """
 import json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fann import lesson_subject  # noqa: E402
+
 # (category, sub-category, [keywords])  -- matched case-insensitively on the title
 RULES = [
     # ---------------- عقائد ----------------
@@ -81,6 +84,10 @@ def strip_names(n, chname):
 
 
 def classify(title, chname):
+    # a lesson on a classical book (e.g. "Noor-ul-Idah Lesson 12") goes to "duroos", by subject (fann)
+    f = lesson_subject(title)
+    if f:
+        return ("duroos", f)
     n = strip_names(norm(title), chname)
     # score each sub-category by number of keyword hits; first rule wins ties
     best = None
