@@ -146,6 +146,7 @@ def main(src, dst):
     main_ids = {r[0] for r in rows}
     cindex = {c["id"]: i for i, c in enumerate(channels)}
     dars_titles = []
+    plids = {}
     try:
         dars = json.load(open("dars.json", encoding="utf-8"))
     except FileNotFoundError:
@@ -161,6 +162,7 @@ def main(src, dst):
             while title in dars_titles:
                 title = title.rsplit(" #", 1)[0] + f" #{n}"; n += 1
         dars_titles.append(title)
+        plids[title] = pl["id"]
         for v in pl["vids"]:
             cid = v.get("ch") or "unknown"
             if cid not in cindex:
@@ -178,7 +180,8 @@ def main(src, dst):
         if sub not in subs[cat]:
             subs[cat].append(sub)
     subs["other"].append("اصلاحی و عمومی بیانات")
-    out = {"channels": channels, "catLabel": CAT_LABEL, "subs": subs, "v": rows}
+    import datetime
+    out = {"channels": channels, "catLabel": CAT_LABEL, "subs": subs, "plids": plids, "updated": datetime.date.today().isoformat(), "v": rows}
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
     print("videos", len(rows))
