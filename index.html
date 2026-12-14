@@ -22,7 +22,7 @@
    COLOUR white / near-black, grey chips, one teal accent for the brand mark
    TYPE   Roboto, Noto Naskh for Urdu/Arabic titles
    LAYOUT 56px top bar, 240px guide, chip row, auto-fill grid; watch = player + related */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--mute:light-dark(#606060,#aaaaaa);--chip:light-dark(#f2f2f2,#272727);--chiph:light-dark(#e5e5e5,#3f3f3f);--line:light-dark(#e5e5e5,#303030);--hov:light-dark(#f2f2f2,#272727);--acc:#0b6e3c;--inbg:light-dark(#ffffff,#121212)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--mute:light-dark(#606060,#aaaaaa);--chip:light-dark(#f2f2f2,#272727);--chiph:light-dark(#e5e5e5,#3f3f3f);--line:light-dark(#e5e5e5,#303030);--hov:light-dark(#f2f2f2,#272727);--acc:#0b6e3c;--inbg:light-dark(#ffffff,#121212);--acct:light-dark(#0b6e3c,#5fc48d);--link:light-dark(#065fd4,#3ea6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -32,6 +32,7 @@ a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{var t=localStorage.getItem('asv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div id="splash" role="status" aria-label="Loading"><img src="icons/icon-512.png" alt=""><h1>Ahl-e-Sunnat Videos</h1><p class="ur">ابو امیر خسرو</p><p>by Abu Ameer Khusraw</p><div class="sb"><i id="sbar"></i></div></div>
@@ -46,7 +47,7 @@ a{color:inherit;text-decoration:none}
 .logo svg{flex:none}
 .bt{display:flex;flex-direction:column;line-height:1.05}
 .bt b{font-size:18px;letter-spacing:-.5px}
-.bt small{font-weight:500;color:#0b6e3c;font-size:11.5px;letter-spacing:0;margin-top:2px}
+.bt small{font-weight:500;color:var(--acct);font-size:11.5px;letter-spacing:0;margin-top:2px}
 :root[data-theme=dark] .bt small{color:#5fc48d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bt small{color:#5fc48d}}
 .sbox{flex:1;display:flex;justify-content:center}
@@ -73,6 +74,7 @@ a{color:inherit;text-decoration:none}
   <button class="ib" id="menu" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
   <a class="logo" id="home" href="#" aria-label="Home"><img src="icons/icon-192.png" width="34" height="34" alt="" style="border-radius:9px;flex:none"><span class="bt"><b>Ahl-e-Sunnat Videos</b><small>by Abu Ameer Khusraw</small></span></a>
   <div class="sbox"><form id="sf" role="search"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search" autocomplete="off"><button type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M20.9 19.5l-5.4-5.4A7 7 0 1 0 14 15.5l5.4 5.4zM5 10a5 5 0 1 1 10 0A5 5 0 0 1 5 10z"/></svg></button></form></div>
+  <button class="ib" id="thm" type="button" aria-label="Dark mode" title="Dark mode"><svg width="22" height="22" viewBox="0 0 24 24"><path id="thmi" fill="currentColor" d="M12.1 22c5.5 0 10-4.5 10-10 0-.5 0-.9-.1-1.4A7 7 0 0 1 12.4 2.1 10 10 0 0 0 12.1 22z"/></svg></button>
   <button class="sug inst" id="instb" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M11 4h2v8.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4 3.1 3.1zM5 18h14v2H5z"/></svg><span>Install app</span></button>
   <button class="sug" id="sugb" type="button"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span>Suggest a channel</span></button>
 </header>
@@ -95,7 +97,7 @@ a{color:inherit;text-decoration:none}
 .ic{width:24px;height:24px;flex:none}
 .brand{display:flex;flex-direction:column;gap:4px;padding:4px 12px 16px;color:var(--mute);font-size:13px;line-height:1.4}
 .brand b{color:var(--ink);font-weight:500;font-size:14px}
-.brand a{color:#0b6e3c;font-weight:500}
+.brand a{color:var(--acct);font-weight:500}
 .pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 16px}
 .plc{cursor:pointer;display:flex;flex-direction:column;gap:10px;border:0;background:none;text-align:start;padding:0}
 .plc .th::after{content:"";position:absolute;inset:-6px 8% auto;height:6px;border-radius:6px 6px 0 0;background:var(--chiph)}
@@ -145,7 +147,7 @@ body.mini .guide{display:none}
 .tt{margin:0 0 4px;font-size:16px;font-weight:500;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;unicode-bidi:plaintext;text-align:start}
 .sub{color:var(--mute);font-size:14px;line-height:20px}
 .more{display:flex;justify-content:center;margin:32px 0}
-.more button{border:1px solid var(--line);background:var(--bg);border-radius:18px;height:36px;padding:0 16px;cursor:pointer;font-weight:500;color:#065fd4}
+.more button{border:1px solid var(--line);background:var(--bg);border-radius:18px;height:36px;padding:0 16px;cursor:pointer;font-weight:500;color:var(--link)}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 @media(max-width:640px){.main{padding:0 12px 32px}.grid{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
@@ -208,7 +210,7 @@ body.w #homev{display:none}
   .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;border:0;background:none;cursor:pointer;font-size:11px;color:var(--mute);padding:0}
   .bnav svg{width:24px;height:24px;fill:currentColor}
   .bnav .ur{font-family:"Noto Naskh Arabic",serif;font-size:13px;line-height:1}
-  .bnav button[aria-current=true]{color:#0b6e3c;font-weight:500}
+  .bnav button[aria-current=true]{color:var(--acct);font-weight:500}
   :root[data-theme=dark] .bnav button[aria-current=true]{color:#5fc48d}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   #sugb{display:none}
@@ -246,7 +248,7 @@ dialog.sd::backdrop{background:rgba(0,0,0,.5)}
 .sd textarea{min-height:90px;resize:vertical}
 .sd .row{display:flex;gap:8px;justify-content:flex-end}
 .sd .ok{background:#0b6e3c;color:#fff}
-.sd .msg{font-weight:500;color:#0b6e3c}
+.sd .msg{font-weight:500;color:var(--acct)}
 .sd .msg.err{color:#c62828}
 </style>
 <dialog class="sd" id="sd">
@@ -286,7 +288,7 @@ document.getElementById('sform').addEventListener('submit',async e=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',duroos:'Lessons by subject',darsiyat:'Darsiyat (Book lessons)',other:'Other talks'};
-const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith talks','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks','تفسیر و علوم القرآن':'Tafseer & Uloom-ul-Quran','حدیث':'Hadith','اصولِ حدیث':'Usool-e-Hadith','فقہ':'Fiqh','اصولِ فقہ و افتاء':'Usool-e-Fiqh & Ifta','فرائض و میراث':'Faraiz & Meeras','عقائد و علمِ کلام':'Aqaid & Ilm-ul-Kalam','تصوف':'Tasawwuf','سیرت':'Seerah','صرف، نحو و عربی زبان':'Sarf, Nahw & Arabic','منطق، فلسفہ و مناظرہ':'Mantiq, Falsafa & Munazara','ادب و بلاغت':'Adab & Balaghat','متفرق':'Miscellaneous','فتنۂ انجینئر محمد علی مرزا':"Fitna: Engineer Muhammad Ali Mirza",'فتنۂ طاہر القادری':"Fitna: Tahir-ul-Qadri",'فتنۂ غامدیت':"Fitna: Ghamidi",'فتنۂ ساحل عدیم':"Fitna: Sahil Adeem",'فتنۂ ذاکر نائیک':"Fitna: Zakir Naik",'فتنۂ قادیانیت':"Fitna: Qadiyaniyat",'فتنۂ رافضیت و شیعیت':"Fitna: Rafziyat & Shiyat",'فتنۂ تفضیلیت':"Fitna: Tafzeeliyat",'فتنۂ ناصبیت و خارجیت':"Fitna: Nasibiyat & Kharijiyat",'فتنۂ وہابیت و غیر مقلدیت':"Fitna: Wahabiyat & Ghair-Muqallidiyat",'فتنۂ دیوبندیت':"Fitna: Deobandiyat",'فتنۂ انکارِ حدیث':"Fitna: Inkar-e-Hadith",'فتنۂ الحاد و دہریت':"Fitna: Ilhad & Atheism"};
+const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith talks','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks','تفسیر و علوم القرآن':'Tafseer & Uloom-ul-Quran','حدیث':'Hadith','اصولِ حدیث':'Usool-e-Hadith','فقہ':'Fiqh','اصولِ فقہ و افتاء':'Usool-e-Fiqh & Ifta','فرائض و میراث':'Faraiz & Meeras','عقائد و علمِ کلام':'Aqaid & Ilm-ul-Kalam','تصوف':'Tasawwuf','سیرت':'Seerah','صرف، نحو و عربی زبان':'Sarf, Nahw & Arabic','منطق، فلسفہ و مناظرہ':'Mantiq, Falsafa & Munazara','ادب و بلاغت':'Adab & Balaghat','متفرق':'Miscellaneous','رؤیتِ ہلال، فلکیات و توقیت':'Moon sighting, Astronomy & Timings','فتنۂ انجینئر محمد علی مرزا':"Fitna: Engineer Muhammad Ali Mirza",'فتنۂ طاہر القادری':"Fitna: Tahir-ul-Qadri",'فتنۂ غامدیت':"Fitna: Ghamidi",'فتنۂ ساحل عدیم':"Fitna: Sahil Adeem",'فتنۂ ذاکر نائیک':"Fitna: Zakir Naik",'فتنۂ قادیانیت':"Fitna: Qadiyaniyat",'فتنۂ رافضیت و شیعیت':"Fitna: Rafziyat & Shiyat",'فتنۂ تفضیلیت':"Fitna: Tafzeeliyat",'فتنۂ ناصبیت و خارجیت':"Fitna: Nasibiyat & Kharijiyat",'فتنۂ وہابیت و غیر مقلدیت':"Fitna: Wahabiyat & Ghair-Muqallidiyat",'فتنۂ دیوبندیت':"Fitna: Deobandiyat",'فتنۂ انکارِ حدیث':"Fitna: Inkar-e-Hadith",'فتنۂ الحاد و دہریت':"Fitna: Ilhad & Atheism"};
 const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',duroos:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13'};
 const COL=['#c2185b','#7b1fa2','#303f9f','#0288d1','#00796b','#689f38','#f57c00','#5d4037','#455a64','#d32f2f','#1976d2','#388e3c'];
 const PER=36;
@@ -481,5 +483,12 @@ $('#iosc').addEventListener('click',()=>$('#iosd').close());
 }
 </script>
 
+<script>
+(()=>{const R=document.documentElement,b=document.getElementById('thm'),i=document.getElementById('thmi'),m=matchMedia('(prefers-color-scheme: dark)');
+const dark=()=>R.dataset.theme?R.dataset.theme==='dark':m.matches;
+const paint=()=>{const d=dark();i.setAttribute('d',d?'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 2.8l2.1 2.1-1.4 1.4-2.1-2.1zm14.9 14.9 2.1 2.1-1.4 1.4-2.1-2.1zM2.8 19.8l2.1-2.1 1.4 1.4-2.1 2.1zM17.7 4.9l2.1-2.1 1.4 1.4-2.1 2.1z':'M12.1 22c5.5 0 10-4.5 10-10 0-.5 0-.9-.1-1.4A7 7 0 0 1 12.4 2.1 10 10 0 0 0 12.1 22z');b.setAttribute('aria-label',d?'Light mode':'Dark mode');b.title=b.getAttribute('aria-label');document.querySelector('meta[name=theme-color]').content=d?'#0f0f0f':'#0b6e3c'};
+b.addEventListener('click',()=>{const t=dark()?'light':'dark';R.dataset.theme=t;try{localStorage.setItem('asv-theme',t)}catch(e){}paint()});
+m.addEventListener('change',paint);paint()})();
+</script>
 </body>
 </html>

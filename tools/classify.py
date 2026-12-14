@@ -49,6 +49,9 @@ EXCLUDE = re.compile(r"\b(naat|naats|manqabat|qawwali|qawali|qawwal|nasheed|kala
 
 # Channels that are tasawwuf by nature: fall back to tasawwuf instead of "other"
 TASAWWUF_CHANNELS = re.compile(r"^tasawwuf|sufism", re.I)
+# Astronomy / prayer-timing channels: moon-sighting dates, timings and falkiyat talks stay in one place
+ASTRO_CHANNELS = re.compile(r"astronomy|فلکیات|توقیت|tauqeet", re.I)
+ASTRO_SUB = "رؤیتِ ہلال، فلکیات و توقیت"
 MASAIL_CHANNELS = re.compile(r"darulifta|dar ul ifta|bahar e shariat|madani muzakar|al-mufti|المفتی", re.I)
 
 
@@ -96,6 +99,8 @@ def _topic(title, chname):
     f = lesson_subject(title)
     if f:
         return ("duroos", f)
+    if ASTRO_CHANNELS.search(chname):
+        return ("masail", ASTRO_SUB)
     n = strip_names(norm(title), chname)
     # score each sub-category by number of keyword hits; first rule wins ties
     best = None
