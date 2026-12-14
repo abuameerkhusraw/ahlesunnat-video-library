@@ -25,7 +25,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--mute:light-dark(#606060,#aaaaaa);--chip:light-dark(#f2f2f2,#272727);--chiph:light-dark(#e5e5e5,#3f3f3f);--line:light-dark(#e5e5e5,#303030);--hov:light-dark(#f2f2f2,#272727);--acc:#0b6e3c;--inbg:light-dark(#ffffff,#121212);--acct:light-dark(#0b6e3c,#5fc48d);--link:light-dark(#065fd4,#3ea6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:14px/1.4 Roboto,"Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
@@ -262,7 +262,7 @@ dialog.sd::backdrop{background:rgba(0,0,0,.5)}
     <div class="row"><button class="pill" type="button" id="scl">Cancel</button><button class="pill ok" type="submit" id="sgo">Send suggestion</button></div>
   </form>
 </dialog>
-<script src="comments.js"></script>
+<script src="comments.js?v=2"></script>
 <script>
 {
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMHxSbaD4uugoSEsAv5TWUCbJ5fkqRNwH_mVvBJMP6kUCeqA/formResponse';
