@@ -19,7 +19,7 @@ import re
 # (sub-category, english label, kind, pattern). kind: "p" = person/movement, "s" = sect.
 FITNAS = [
     ("فتنۂ انجینئر محمد علی مرزا", "Fitna: Engineer Muhammad Ali Mirza", "p",
-     r"(?<![a-z])(engineer|enginer|engr?\.?)\s*(muhammad\s*|mohammad\s*)?(ali\s*)?mirza|(?<![a-z])mirza\s*(muhammad\s*|mohammad\s*)?ali(?![a-z])|mirza\s*ali|chot[aey]\s*mirza|mirza\s*jhelumi"
+     r"(?<![a-z])(engineer|enginer|engr?\.?)\s*(muhammad\s*|mohammad\s*)?(ali\s*)?mirza|(?<![a-z])mirza\s*(muhammad\s*|mohammad\s*)?ali(?![a-z])|mirza\s*ali|chot[aey]\s*mirza|mirza\s*jhelumi|mirza\s*-?\s*engi?n?e+r"
      r"|انجینئر|انجنیئر|انجینیئر|انجینیر|مرزا\s*(محمد\s*)?علی(?!\s*شاہ)|مرزا\s*جہلمی|علمی\s*کتابی"),
     ("فتنۂ طاہر القادری", "Fitna: Tahir-ul-Qadri", "p",
      r"tahir\s*-?\s*ul\s*-?\s*qadri|tahirul\s*qadri|(?<![a-z])dr\.?\s*tahir\s*qadri|طاہر\s*ال\s*قادری|طاہرالقادری|minhaj\s*-?\s*ul\s*-?\s*quran|منہاج\s*القرآن"),
