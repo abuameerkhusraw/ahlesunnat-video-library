@@ -87,6 +87,8 @@ a{color:inherit;text-decoration:none}
 .gi[aria-current=true]{background:color-mix(in srgb,#0b6e3c 14%,transparent);font-weight:500}
 .gi .av{width:24px;height:24px;font-size:11px}
 .gi span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi.gsub{padding-left:28px;gap:14px}
+.gi.gsub .ic{width:20px;height:20px}
 .gi em{margin-left:auto;font-style:normal;color:var(--mute);font-size:12px}
 .av{flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;width:36px;height:36px;font-size:14px;position:relative;overflow:hidden}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -274,7 +276,7 @@ async function load(){
 function guide(){
   const cc={'':D.v.length};D.v.forEach(v=>cc[v[5]]=(cc[v[5]]||0)+1);
   const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>b[0].n-a[0].n);
-  $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'||k==='darsiyat'?'none':'currentColor'}" stroke="${k==='masail'||k==='darsiyat'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`).join('')
+  $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'||k==='darsiyat'?'none':'currentColor'}" stroke="${k==='masail'||k==='darsiyat'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`+(k==='aqaid'&&FT().size?`<button class="gi gsub" type="button" data-c="aqaid" data-fg="1"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><span dir="rtl">ردِّ فتن</span> · Refuting fitnas</span><em>${D.v.filter(v=>FT().has(v[6])).length.toLocaleString('en')}</em></button>`:'')).join('')
    +`<hr><h4>Scholars &amp; channels</h4>`+chs.map(([c,i])=>`<button class="gi" type="button" data-ch="${i}">${av(i)}<span>${esc(c.name)}</span></button>`).join('')
    +`<hr><div class="brand"><a href="#" data-suggest style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#0b6e3c;color:#fff;align-self:flex-start;margin-bottom:8px">+ Suggest a channel</a><a href="#" data-bqc style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);align-self:flex-start;margin-bottom:8px">✎ Comments &amp; suggestions</a><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span>${D.updated?`<span>New videos from these channels and playlists are added automatically every few minutes. Last updated: ${esc(D.updated)}</span>`:''}</div>`;
 }
@@ -304,7 +306,7 @@ function home(){
   const where=[st.ch!==''?D.channels[st.ch].name:'',st.cat?CAT[st.cat]+(st.fg&&!st.sub?' › Refuting fitnas':''):'',st.q?`“${st.q}”`:''].filter(Boolean).join(' · ');
   $('#count').innerHTML=`<b style="color:var(--ink)">${L.length.toLocaleString('en')}</b> videos${where?' in '+esc(where):''}`;
   $('#grid').innerHTML='';shown=0;page();
-  document.querySelectorAll('.gi').forEach(g=>g.setAttribute('aria-current',g.dataset.ch!==undefined?String(String(st.ch)===g.dataset.ch):String(st.cat===g.dataset.c&&st.ch==='')));
+  document.querySelectorAll('.gi').forEach(g=>g.setAttribute('aria-current',g.dataset.ch!==undefined?String(String(st.ch)===g.dataset.ch):String(st.cat===g.dataset.c&&st.ch===''&&(g.dataset.c!=='aqaid'||!!st.fg===(g.dataset.fg==='1')))));
   save();
 }
 function books(b){
@@ -358,7 +360,7 @@ function route(){
 }
 const goHome=()=>{if(location.hash)location.hash='';else route()};
 
-$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';st.fann='';st.fg=false;document.body.classList.remove('open');goHome()});
+$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';st.fann='';st.fg=t.dataset.fg==='1';document.body.classList.remove('open');goHome()});
 $('#grid').addEventListener('click',e=>{const t=e.target.closest('.plc');if(!t)return;st.sub=t.dataset.s;home();scrollTo(0,0)});
 const chips=$('#chips');
 const arrows=()=>{$('#cl1').hidden=chips.scrollLeft<4;$('#cr1').hidden=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-4};
