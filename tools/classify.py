@@ -7,6 +7,7 @@ import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fann import lesson_subject  # noqa: E402
+from fitna import fitna_of  # noqa: E402
 
 # (category, sub-category, [keywords])  -- matched case-insensitively on the title
 RULES = [
@@ -84,6 +85,13 @@ def strip_names(n, chname):
 
 
 def classify(title, chname):
+    cat, sub = _topic(title, chname)
+    # a video answering a fitna (Engineer Mirza, Qadiyaniyat ...) goes to its own sub-category in Aqaid
+    f = fitna_of(title, cat)
+    return ("aqaid", f) if f else (cat, sub)
+
+
+def _topic(title, chname):
     # a lesson on a classical book (e.g. "Noor-ul-Idah Lesson 12") goes to "duroos", by subject (fann)
     f = lesson_subject(title)
     if f:

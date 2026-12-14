@@ -1,4 +1,4 @@
-"""Daily update: add new uploads from every YouTube channel and darsiyat playlist in data.json.
+"""Auto update (every few minutes): add new uploads from every YouTube channel and darsiyat playlist in data.json.
 
 Uses YouTube's public RSS feeds (no API key), which list each channel's / playlist's
 latest 15 videos. New videos are sorted into topics with the same keyword rules as
@@ -11,6 +11,7 @@ import sys
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(__file__))
 from classify import classify, EXCLUDE  # noqa: E402
@@ -52,13 +53,20 @@ def main():
     new_rows = []
     blocked = set(d.get("blocked", []))
 
+    # read every feed at once (in parallel) so a run takes seconds, then process them in order
+    wanted = [("channel_id", c["id"]) for c in d["channels"]
+              if c["id"].startswith("UC") and c.get("core") and c["id"] not in blocked]
+    wanted += [("playlist_id", plid) for plid in d.get("plids", {}).values()]
+    with ThreadPoolExecutor(12) as pool:
+        feeds = dict(zip(wanted, pool.map(lambda w: feed(*w), wanted)))
+
     # 1) channels
     for ci, c in enumerate(d["channels"]):
         cid = c["id"]
         # only channels on the approved list; owners of single darsiyat lessons are not followed
         if not cid.startswith("UC") or not c.get("core") or cid in blocked:
             continue
-        for v in feed("channel_id", cid):
+        for v in feeds.get(("channel_id", cid), []):
             if v["id"] in main_ids or v["short"] or not v["t"] or EXCLUDE.search(v["t"]):
                 continue
             cat, sub = classify(v["t"], c["name"])
@@ -75,7 +83,7 @@ def main():
         if not lessons:
             continue
         order = max(r[8] for r in lessons)
-        items = feed("playlist_id", plid)
+        items = feeds.get(("playlist_id", plid), [])
         book_channels = {d["channels"][r[2]]["id"] for r in lessons}
         # a new lesson must come from a channel already teaching this book (keeps stray clips out)
         fresh = [v for v in items if (title, v["id"]) not in dars_have and v["t"] and v["ch"] in book_channels and v["ch"] not in blocked]

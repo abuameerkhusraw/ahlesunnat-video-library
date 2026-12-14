@@ -3,7 +3,7 @@
 The daily RSS update only sees each channel's latest 15 videos, so a channel or playlist
 added to the library needs its whole video list fetched once. Put it in data.json under
 "pending", e.g.
-    {"kind": "channel", "id": "UC..."}
+    {"kind": "channel", "id": "UC..."}      (or the channel's handle: "@name")
     {"kind": "playlist", "id": "PL...", "book": "Book name shown in Darsiyat"}
 and the daily workflow runs this script (needs yt-dlp) before tools/update.py.
 Finished items are removed from "pending"; an item that fails stays for the next run.
@@ -87,21 +87,29 @@ def entries(info):
 
 def do_channel(d, item, main_ids):
     cid = item["id"]
+    base = f"https://www.youtube.com/{cid}" if cid.startswith("@") else f"https://www.youtube.com/channel/{cid}"
     vids, info = [], None
     for tab in ("videos", "streams"):
         try:
-            got = ytdlp(f"https://www.youtube.com/channel/{cid}/{tab}")
+            got = ytdlp(f"{base}/{tab}")
         except Exception as ex:
             print(f"  {cid}/{tab}: {ex}")
             continue
         info = info or got
         vids += [(e, tab == "streams") for e in entries(got)]
     if not vids:  # channel without those tabs: read the whole channel page (shorts are skipped below)
-        got = ytdlp(f"https://www.youtube.com/channel/{cid}")
+        got = ytdlp(base)
         info = info or got
         vids = [(e, False) for e in entries(got)]
     if not vids:
         raise RuntimeError("no videos found")
+    if cid.startswith("@"):  # a handle: use the channel's real id from here on
+        cid = info.get("channel_id") or ""
+        if not cid.startswith("UC"):
+            raise RuntimeError(f"could not find the channel id for {item['id']}")
+        if cid in set(d.get("blocked", [])):
+            print(f"  {item['id']} is blocked; skipped")
+            return []
     name = (info.get("channel") or info.get("uploader") or info.get("title") or cid).removesuffix(" - Videos")
     ci = channel_index(d, cid, name, avatar(info), core=1)
     rows = []

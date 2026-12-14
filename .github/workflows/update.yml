@@ -1,14 +1,18 @@
-name: Daily video update
+name: Video update
 
 on:
   schedule:
-    - cron: "17 0 * * *"   # every day at 05:17 Pakistan time
+    # every 10 minutes: new public videos from followed channels and playlists show up soon after upload
+    # (GitHub may start a scheduled run some minutes late when it is busy)
+    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/update.yml"
       - "tools/update.py"
       - "tools/backfill.py"
+      - "tools/classify.py"
+      - "tools/fitna.py"
 
 permissions:
   contents: write
@@ -20,6 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,5 +46,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "Daily update: new videos ($(date -u +%F))"
-          git push
+          git commit -m "Auto update: new videos ($(date -u +'%F %H:%M') UTC)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1

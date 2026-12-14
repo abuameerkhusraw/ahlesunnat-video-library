@@ -243,15 +243,15 @@ document.getElementById('sform').addEventListener('submit',async e=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',duroos:'Lessons by subject',darsiyat:'Darsiyat (Book lessons)',other:'Other talks'};
-const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith talks','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks','تفسیر و علوم القرآن':'Tafseer & Uloom-ul-Quran','حدیث':'Hadith','اصولِ حدیث':'Usool-e-Hadith','فقہ':'Fiqh','اصولِ فقہ و افتاء':'Usool-e-Fiqh & Ifta','فرائض و میراث':'Faraiz & Meeras','عقائد و علمِ کلام':'Aqaid & Ilm-ul-Kalam','تصوف':'Tasawwuf','سیرت':'Seerah','صرف، نحو و عربی زبان':'Sarf, Nahw & Arabic','منطق، فلسفہ و مناظرہ':'Mantiq, Falsafa & Munazara','ادب و بلاغت':'Adab & Balaghat','متفرق':'Miscellaneous'};
+const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith talks','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks','تفسیر و علوم القرآن':'Tafseer & Uloom-ul-Quran','حدیث':'Hadith','اصولِ حدیث':'Usool-e-Hadith','فقہ':'Fiqh','اصولِ فقہ و افتاء':'Usool-e-Fiqh & Ifta','فرائض و میراث':'Faraiz & Meeras','عقائد و علمِ کلام':'Aqaid & Ilm-ul-Kalam','تصوف':'Tasawwuf','سیرت':'Seerah','صرف، نحو و عربی زبان':'Sarf, Nahw & Arabic','منطق، فلسفہ و مناظرہ':'Mantiq, Falsafa & Munazara','ادب و بلاغت':'Adab & Balaghat','متفرق':'Miscellaneous','فتنۂ انجینئر محمد علی مرزا':"Fitna: Engineer Muhammad Ali Mirza",'فتنۂ طاہر القادری':"Fitna: Tahir-ul-Qadri",'فتنۂ غامدیت':"Fitna: Ghamidi",'فتنۂ ساحل عدیم':"Fitna: Sahil Adeem",'فتنۂ ذاکر نائیک':"Fitna: Zakir Naik",'فتنۂ قادیانیت':"Fitna: Qadiyaniyat",'فتنۂ رافضیت و شیعیت':"Fitna: Rafziyat & Shiyat",'فتنۂ تفضیلیت':"Fitna: Tafzeeliyat",'فتنۂ ناصبیت و خارجیت':"Fitna: Nasibiyat & Kharijiyat",'فتنۂ وہابیت و غیر مقلدیت':"Fitna: Wahabiyat & Ghair-Muqallidiyat",'فتنۂ دیوبندیت':"Fitna: Deobandiyat",'فتنۂ انکارِ حدیث':"Fitna: Inkar-e-Hadith",'فتنۂ الحاد و دہریت':"Fitna: Ilhad & Atheism"};
 const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',duroos:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13'};
 const COL=['#c2185b','#7b1fa2','#303f9f','#0288d1','#00796b','#689f38','#f57c00','#5d4037','#455a64','#d32f2f','#1976d2','#388e3c'];
 const PER=36;
 const KINDS=['fann','channel','title','play','remove','other'];
 document.addEventListener('click',e=>{if(e.target.closest('[data-bqc]')){e.preventDefault();window.BasiqaComments&&BasiqaComments.open({site:'videos',page:'home',title:'Ahl-e-Sunnat Video Library',url:location.origin+location.pathname,lang:'en',kinds:KINDS})}});
-let D=null,L=[],shown=0,st={cat:'',sub:'',ch:'',q:'',so:'new',fann:''};
+let D=null,L=[],shown=0,st={cat:'',sub:'',ch:'',q:'',so:'new',fann:'',fg:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('vl2')||'{}'),{q:''})}catch(e){}
-const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so,fann:st.fann}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('vl2',JSON.stringify({cat:st.cat,sub:st.sub,ch:st.ch,so:st.so,fann:st.fann,fg:st.fg}))}catch(e){}};
 const age=d=>{const iso=String(d).match(/^(\d{4})-(\d\d)-(\d\d)/);if(iso)return Math.max(0,(Date.now()-new Date(+iso[1],iso[2]-1,+iso[3]))/864e5);const m=String(d).match(/(\d+)\s*(second|minute|hour|day|week|month|year|sec|min|hr|h|d|w|mo|y)/i);if(!m)return 1e6;const n=+m[1],u=m[2].toLowerCase();return n*(u.startsWith('y')?365:u.startsWith('mo')||u==='month'?30:u.startsWith('w')?7:u.startsWith('d')?1:0.01)};
 const UNIT={y:'year',mo:'month',w:'week',d:'day',h:'hour'};
 const ago=d=>{if(/^\d{4}-\d\d-\d\d/.test(String(d))){const n=Math.floor(age(d));if(n<1)return 'Today';if(n<7)return n+(n===1?' day':' days')+' ago';if(n<30){const w=Math.floor(n/7);return w+(w===1?' week':' weeks')+' ago'}if(n<365){const mo=Math.floor(n/30);return mo+(mo===1?' month':' months')+' ago'}const y=Math.floor(n/365);return y+(y===1?' year':' years')+' ago'}const m=String(d).match(/^(Streamed\s+)?(\d+)\s*(y|mo|w|d|h)\b/i);if(!m)return String(d);const n=+m[2],u=UNIT[m[3].toLowerCase()];return (m[1]?'Streamed ':'')+n+' '+u+(n===1?'':'s')+' ago'};
@@ -276,7 +276,7 @@ function guide(){
   const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>b[0].n-a[0].n);
   $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'||k==='darsiyat'?'none':'currentColor'}" stroke="${k==='masail'||k==='darsiyat'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`).join('')
    +`<hr><h4>Scholars &amp; channels</h4>`+chs.map(([c,i])=>`<button class="gi" type="button" data-ch="${i}">${av(i)}<span>${esc(c.name)}</span></button>`).join('')
-   +`<hr><div class="brand"><a href="#" data-suggest style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#0b6e3c;color:#fff;align-self:flex-start;margin-bottom:8px">+ Suggest a channel</a><a href="#" data-bqc style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);align-self:flex-start;margin-bottom:8px">✎ Comments &amp; suggestions</a><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span>${D.updated?`<span>New videos are added daily. Last updated: ${esc(D.updated)}</span>`:''}</div>`;
+   +`<hr><div class="brand"><a href="#" data-suggest style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#0b6e3c;color:#fff;align-self:flex-start;margin-bottom:8px">+ Suggest a channel</a><a href="#" data-bqc style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);align-self:flex-start;margin-bottom:8px">✎ Comments &amp; suggestions</a><b>Compiled by Abu Ameer Khusraw</b><a href="https://www.youtube.com/@abuameerkhusraw" target="_blank" rel="noopener">youtube.com/@abuameerkhusraw</a><span>Every video plays through YouTube's own player, so views count on the original channel.</span>${D.updated?`<span>New videos from these channels and playlists are added automatically every few minutes. Last updated: ${esc(D.updated)}</span>`:''}</div>`;
 }
 
 function filtered(){
@@ -284,6 +284,7 @@ function filtered(){
   return D.v.filter(v=>(st.ch===''||v[2]==st.ch)&&(st.cat?v[5]===st.cat:!v[9])&&q.every(w=>v.s.includes(w)));
 }
 
+const FT=()=>D.fitnaSet||(D.fitnaSet=new Set(D.fitna||[]));
 const bf=k=>(D.fann&&D.fann[k])||'متفرق';
 const fo=()=>D.fannOrder||[...new Set(Object.values(D.fann||{}))];
 function home(){
@@ -292,11 +293,15 @@ function home(){
   const dset=new Set(D.subs.darsiyat||[]);const subs=(st.cat?D.subs[st.cat]:Object.keys(sc).filter(k=>!dset.has(k)).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
   if(st.cat==='darsiyat'){const fc={};subs.forEach(k=>{const f=bf(k);fc[f]=(fc[f]||0)+1});if(st.fann&&!fc[st.fann])st.fann='';const cur=st.sub?bf(st.sub):st.fann;
     $('#chips').innerHTML=[`<button class="chp" type="button" data-f="" aria-pressed="${!cur}">All books</button>`,...fo().filter(f=>fc[f]).map(f=>`<button class="chp" type="button" data-f="${esc(f)}" aria-pressed="${cur===f}">${esc(SUB[f]||f)} (${fc[f]})</button>`)].join('')}
+  else if(st.cat==='aqaid'&&FT().size){const ft=FT(),fs=subs.filter(s=>ft.has(s)),fn=fs.reduce((n,s)=>n+sc[s],0);if(st.sub&&ft.has(st.sub))st.fg=true;if(!fn)st.fg=false;
+    $('#chips').innerHTML=st.fg?[`<button class="chp" type="button" data-fg="0">‹ All Aqaid</button>`,`<button class="chp" type="button" data-s="" data-fg="1" aria-pressed="${!st.sub}" dir="auto">ردِّ فتن · All (${fn})</button>`,...fs.map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}" dir="auto" title="${esc(SUB[s]||'')}">${esc(s)} (${sc[s]})</button>`)].join('')
+     :[`<button class="chp" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...(fn?[`<button class="chp" type="button" data-fg="1" dir="auto">ردِّ فتن · Refuting fitnas (${fn}) ›</button>`]:[]),...subs.filter(s=>!ft.has(s)).map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}</button>`)].join('')}
   else $('#chips').innerHTML=[`<button class="chp" type="button" data-s="" aria-pressed="${!st.sub}">All</button>`,...subs.map(s=>`<button class="chp" type="button" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(SUB[s]||s)}</button>`)].join('');
-  L=b.filter(v=>!st.sub||v[6]===st.sub);
+  if(st.cat!=='aqaid')st.fg=false;
+  L=b.filter(v=>st.sub?v[6]===st.sub:!st.fg||FT().has(v[6]));
   if(st.cat==='darsiyat'&&!st.sub&&!st.q){books(b);return}
   if(st.cat==='darsiyat'&&st.sub)L.sort((x,y)=>x[8]-y[8]);else if(st.so==='new')L.sort((x,y)=>x.a-y.a);else if(st.so==='old')L.sort((x,y)=>y.a-x.a);else L.sort((x,y)=>x[2]-y[2]||x.a-y.a);
-  const where=[st.ch!==''?D.channels[st.ch].name:'',st.cat?CAT[st.cat]:'',st.q?`“${st.q}”`:''].filter(Boolean).join(' · ');
+  const where=[st.ch!==''?D.channels[st.ch].name:'',st.cat?CAT[st.cat]+(st.fg&&!st.sub?' › Refuting fitnas':''):'',st.q?`“${st.q}”`:''].filter(Boolean).join(' · ');
   $('#count').innerHTML=`<b style="color:var(--ink)">${L.length.toLocaleString('en')}</b> videos${where?' in '+esc(where):''}`;
   $('#grid').innerHTML='';shown=0;page();
   document.querySelectorAll('.gi').forEach(g=>g.setAttribute('aria-current',g.dataset.ch!==undefined?String(String(st.ch)===g.dataset.ch):String(st.cat===g.dataset.c&&st.ch==='')));
@@ -353,7 +358,7 @@ function route(){
 }
 const goHome=()=>{if(location.hash)location.hash='';else route()};
 
-$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';st.fann='';document.body.classList.remove('open');goHome()});
+$('#guide').addEventListener('click',e=>{const t=e.target.closest('.gi');if(!t)return;if(t.dataset.ch!==undefined){st.ch=t.dataset.ch;st.cat=''}else{st.cat=t.dataset.c;st.ch=''}st.sub='';st.fann='';st.fg=false;document.body.classList.remove('open');goHome()});
 $('#grid').addEventListener('click',e=>{const t=e.target.closest('.plc');if(!t)return;st.sub=t.dataset.s;home();scrollTo(0,0)});
 const chips=$('#chips');
 const arrows=()=>{$('#cl1').hidden=chips.scrollLeft<4;$('#cr1').hidden=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-4};
@@ -363,15 +368,15 @@ new MutationObserver(()=>{chips.scrollLeft=0;arrows()}).observe(chips,{childList
 $('#cl1').addEventListener('click',()=>chips.scrollBy({left:-Math.max(200,chips.clientWidth*.7)}));
 $('#cr1').addEventListener('click',()=>chips.scrollBy({left:Math.max(200,chips.clientWidth*.7)}));
 chips.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&chips.scrollWidth>chips.clientWidth){e.preventDefault();chips.scrollLeft+=e.deltaY}},{passive:false});
-$('#chips').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){st.fann=f.dataset.f;st.sub='';home();return}const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;home()});
+$('#chips').addEventListener('click',e=>{const g=e.target.closest('[data-fg]');if(g){st.fg=g.dataset.fg==='1';st.sub=g.dataset.s||'';home();return}const f=e.target.closest('[data-f]');if(f){st.fann=f.dataset.f;st.sub='';home();return}const t=e.target.closest('[data-s]');if(!t)return;st.sub=t.dataset.s;home()});
 $('#more').addEventListener('click',e=>{if(e.target.id==='mb')page()});
 $('#so').addEventListener('change',e=>{st.so=e.target.value;home()});
 $('#sf').addEventListener('submit',e=>{e.preventDefault();st.q=$('#q').value;st.sub='';goHome()});
 let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value;if(!document.body.classList.contains('w'))home()},250)});
-$('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:'',ch:'',q:'',fann:''};$('#q').value='';goHome()});
+$('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:'',ch:'',q:'',fann:'',fg:false};$('#q').value='';goHome()});
 $('#menu').addEventListener('click',()=>{if(innerWidth<=1000)document.body.classList.toggle('open');else document.body.classList.toggle('mini')});
 $('#wch').addEventListener('click',e=>{const t=e.target.closest('[data-goch]');if(!t)return;st.ch=t.dataset.goch;st.cat='';st.sub='';goHome()});
-$('#desc').addEventListener('click',e=>{const t=e.target.closest('[data-gocat]');if(!t)return;st={...st,cat:t.dataset.gocat,sub:t.dataset.gosub||'',fann:t.dataset.gofann||'',ch:'',q:''};$('#q').value='';goHome();scrollTo(0,0)});
+$('#desc').addEventListener('click',e=>{const t=e.target.closest('[data-gocat]');if(!t)return;st={...st,cat:t.dataset.gocat,sub:t.dataset.gosub||'',fann:t.dataset.gofann||'',fg:false,ch:'',q:''};$('#q').value='';goHome();scrollTo(0,0)});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#yt').href);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}setTimeout(()=>$('#cp').textContent='Copy link',1500)});
 addEventListener('hashchange',route);
 // On phones, turn to landscape when a YouTube video goes full screen, and back when it leaves

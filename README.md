@@ -22,7 +22,11 @@ Nothing is downloaded or re-uploaded. Each video plays through YouTube's own emb
 2. Run `python3 tools/classify.py raw.json data.json`.
 3. Commit and push; GitHub Pages republishes automatically.
 
-To add a channel or a darsiyat playlist later, list it under `pending` in `data.json` (`{"kind": "channel", "id": "UC..."}` or `{"kind": "playlist", "id": "PL...", "book": "Book name"}`). The daily workflow then fetches its full video list once with `tools/backfill.py` (yt-dlp) and follows it from then on. Removed channels go in `blocked` so they never come back.
+To add a channel or a darsiyat playlist later, list it under `pending` in `data.json` (`{"kind": "channel", "id": "UC..."}` or the channel's handle `{"kind": "channel", "id": "@name"}`, or `{"kind": "playlist", "id": "PL...", "book": "Book name"}`). The update workflow then fetches its full video list once with `tools/backfill.py` (yt-dlp) and follows it from then on. Removed channels go in `blocked` so they never come back.
+
+Automatic updates: the "Video update" workflow runs every 10 minutes. It reads the RSS feed of every followed channel and darsiyat playlist (`tools/update.py`) and commits any new public videos, so a new upload usually appears on the site within about 15–30 minutes (GitHub sometimes starts scheduled runs late, and GitHub Pages caches files for up to 10 minutes).
+
+Refuting fitnas: inside Aqaid, videos that answer a particular fitna (Engineer Muhammad Ali Mirza, Tahir-ul-Qadri, Ghamidi, Qadiyaniyat, Rafziyat, Wahabiyat, Deobandiyat, Ilhad and others) get that fitna as their sub-category. The site shows them together under the chip "ردِّ فتن". The rules are in `tools/fitna.py` (one pattern per fitna; new videos are sorted by them automatically). To add a fitna, add a line to `FITNAS` and run `python3 tools/fitna.py` to re-sort the existing videos.
 
 Topic sorting is keyword-based, so some videos may land in the wrong section; fix by editing the keyword lists in `tools/classify.py`.
 
