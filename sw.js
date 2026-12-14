@@ -1,6 +1,6 @@
 // Service worker: keeps the app shell and the video index available offline-first,
 // and refreshes them from the network in the background.
-const CACHE = 'asv-v14';
+const CACHE = 'asv-v15';
 const DATA = 'asv-data'; // the page keeps its own saved copy of data.json here
 const SHELL = ['./', './index.html', './comments.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.png'];
 
