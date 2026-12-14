@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(__file__))
-from classify import classify, EXCLUDE  # noqa: E402
+from classify import classify, EXCLUDE, own_talk_excluded  # noqa: E402
 
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 DATA = "data.json"
@@ -67,7 +67,7 @@ def main():
         if not cid.startswith("UC") or not c.get("core") or cid in blocked:
             continue
         for v in feeds.get(("channel_id", cid), []):
-            if v["id"] in main_ids or v["short"] or not v["t"] or EXCLUDE.search(v["t"]):
+            if v["id"] in main_ids or v["short"] or not v["t"] or EXCLUDE.search(v["t"]) or own_talk_excluded(v["t"]):
                 continue
             cat, sub = classify(v["t"], c["name"])
             new_rows.append([v["id"], v["t"], ci, v["d"], "", cat, sub, 0])
@@ -86,7 +86,7 @@ def main():
         items = feeds.get(("playlist_id", plid), [])
         book_channels = {d["channels"][r[2]]["id"] for r in lessons}
         # a new lesson must come from a channel already teaching this book (keeps stray clips out)
-        fresh = [v for v in items if (title, v["id"]) not in dars_have and v["t"] and v["ch"] in book_channels and v["ch"] not in blocked]
+        fresh = [v for v in items if (title, v["id"]) not in dars_have and v["t"] and v["ch"] in book_channels and v["ch"] not in blocked and not own_talk_excluded(v["t"])]
         for v in reversed(fresh):  # feed is newest first
             ci = cindex.get(v["ch"], lessons[0][2])
             order += 1

@@ -28,6 +28,8 @@ Automatic updates: the "Video update" workflow runs every 10 minutes. It reads t
 
 Refuting fitnas: inside Aqaid, videos that answer a particular fitna (Engineer Muhammad Ali Mirza, Tahir-ul-Qadri, Ghamidi, Qadiyaniyat, Rafziyat, Wahabiyat, Deobandiyat, Ilhad and others) get that fitna as their sub-category. The site shows them together under the chip "ردِّ فتن". The rules are in `tools/fitna.py` (one pattern per fitna; new videos are sorted by them automatically). To add a fitna, add a line to `FITNAS` and run `python3 tools/fitna.py` to re-sort the existing videos.
 
+Excluded speakers: the own talks of the people listed in `NOT_SPEAKERS` in `tools/fitna.py` (currently Tahir-ul-Qadri) are never added, from any channel; a title counts as their own talk when it ends with "| <name>" or says "by <name>". Videos that answer them stay. Running `python3 tools/fitna.py` also removes any such talks already in data.json.
+
 Topic sorting is keyword-based, so some videos may land in the wrong section; fix by editing the keyword lists in `tools/classify.py`.
 
 Lessons by subject: a video whose title names a classical book and looks like a lesson (for example "Noor-ul-Idah Lesson 12") goes to the category `duroos`, with its subject (فن) as the sub-category. Darsiyat books are grouped by subject through `fann` in `data.json` (`{book name: subject}`). The rules are in `tools/fann.py`; new videos and new books are sorted by them automatically. To move a book to another subject, change its entry in `fann`.

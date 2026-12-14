@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from classify import classify, EXCLUDE  # noqa: E402
+from classify import classify, EXCLUDE, own_talk_excluded  # noqa: E402
 from fann import book_fann  # noqa: E402
 
 DATA = "data.json"
@@ -115,7 +115,7 @@ def do_channel(d, item, main_ids):
     rows = []
     for e, live in vids:
         t = (e.get("title") or "").strip()
-        if e["id"] in main_ids or not t or EXCLUDE.search(t) or "/shorts/" in (e.get("url") or ""):
+        if e["id"] in main_ids or not t or EXCLUDE.search(t) or own_talk_excluded(t) or "/shorts/" in (e.get("url") or ""):
             continue
         cat, sub = classify(t, d["channels"][ci]["name"])
         rows.append([e["id"], t, ci, date(e), length(e.get("duration")), cat, sub, 1 if live or e.get("live_status") == "was_live" else 0])
@@ -136,7 +136,7 @@ def do_playlist(d, item, main_ids):
     for e in entries(info):
         t = (e.get("title") or "").strip()
         ch = e.get("channel_id") or owner
-        if not t or t in ("[Private video]", "[Deleted video]") or e["id"] in have or ch in blocked:
+        if not t or t in ("[Private video]", "[Deleted video]") or e["id"] in have or ch in blocked or own_talk_excluded(t):
             continue
         ci = channel_index(d, ch, e.get("channel") or "") if ch.startswith("UC") else oi
         if ci is None:

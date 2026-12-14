@@ -7,7 +7,7 @@ import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fann import lesson_subject  # noqa: E402
-from fitna import fitna_of  # noqa: E402
+from fitna import fitna_of, own_talk_excluded  # noqa: F401  # noqa: E402
 
 # (category, sub-category, [keywords])  -- matched case-insensitively on the title
 RULES = [

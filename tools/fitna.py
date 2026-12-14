@@ -61,6 +61,30 @@ def _speaker(title, m):
     return False
 
 
+# People whose own talks are kept out of the library (videos refuting them stay).
+NOT_SPEAKERS = ["فتنۂ طاہر القادری"]
+REPLY = re.compile(r"(?<![a-z])(reply|replies|jawab|jawaab|radd|rad|refut\w*|response|answer)(?![a-z])|جواب|ردّ?(?![ا-ی])|تردید", re.I)
+
+
+def own_talk_excluded(title):
+    """True when the title gives one of NOT_SPEAKERS as its speaker ("... | Dr Tahir ul Qadri").
+
+    Titles that answer someone ("reply", "jawab", "radd") are never excluded."""
+    if REPLY.search(title):
+        return False
+    for sub, _, _, pat in FITNAS:
+        if sub in NOT_SPEAKERS:
+            m = re.search(pat, title, re.I)
+            if not m:
+                continue
+            name = _TITLES + re.escape(m.group(0))
+            # "... by Dr Tahir ul Qadri" or a title that ends with "| Dr Tahir ul Qadri"
+            if re.search(r"(?<![a-z])by\s*" + name, title, re.I) or \
+                    re.search(r"[|\-–—]\s*" + name + r"\s*(sahab|sahib|صاحب)?\s*$", title, re.I):
+                return True
+    return False
+
+
 def fitna_of(title, cat):
     """Return the fitna sub-category for a video, or None to leave it in its topic."""
     if cat in ("duroos", "darsiyat"):
@@ -82,6 +106,13 @@ def main(path="data.json"):
     import json
     from collections import Counter
     d = json.load(open(path, encoding="utf-8"))
+    gone = [r for r in d["v"] if own_talk_excluded(r[1])]
+    if gone:
+        d["v"] = [r for r in d["v"] if not own_talk_excluded(r[1])]
+        for r in gone:
+            if r[5] != "darsiyat":
+                d["channels"][r[2]]["n"] = max(0, d["channels"][r[2]].get("n", 0) - 1)
+        print(f"removed {len(gone)} own talks of excluded speakers")
     subs = d["subs"]["aqaid"]
     for n in NAMES:
         if n not in subs:
