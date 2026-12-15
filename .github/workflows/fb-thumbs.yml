@@ -28,10 +28,10 @@ jobs:
           LIMIT: ${{ github.event.inputs.limit }}
       - name: Commit new pictures
         run: |
-          git add thumbs
+          git add thumbs data.json
           if git diff --cached --quiet; then echo "No new pictures"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Facebook reel thumbnails"
+          git commit -m "Facebook reel thumbnails and titles"
           git pull --rebase
           git push
