@@ -186,7 +186,7 @@ body.w #homev{display:none}
 <section class="watch" id="watch" aria-label="Watch">
   <div><div class="player" id="pl"></div>
     <div class="wbody"><h1 class="wt" id="wt"></h1>
-      <div class="wrow"><div class="wch" id="wch"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" id="yt" target="_blank" rel="noopener"><svg width="20" height="14" viewBox="0 0 30 21"><rect width="30" height="21" rx="5" fill="#ff0000"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>Watch on YouTube</a><button class="pill" id="cp" type="button">Copy link</button></div></div>
+      <div class="wrow"><div class="wch" id="wch"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" id="yt" target="_blank" rel="noopener"><svg width="20" height="14" viewBox="0 0 30 21"><rect width="30" height="21" rx="5" fill="#ff0000"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>Watch on YouTube</a><button class="pill" id="sv" type="button">☆ Save</button><button class="pill" id="cp" type="button">Copy link</button></div></div>
       <div class="desc" id="desc"></div>
       <section id="cmts"></section>
     </div>
@@ -287,9 +287,13 @@ document.getElementById('sform').addEventListener('submit',async e=>{
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',duroos:'Lessons by subject',darsiyat:'Darsiyat (Book lessons)',other:'Other talks'};
+const CAT={aqaid:'Aqaid (Beliefs)',masail:'Masail (Rulings)',tasawwuf:'Tasawwuf',duroos:'Lessons by subject',darsiyat:'Darsiyat (Book lessons)',other:'Other talks',saved:'Saved / Watch later'};
 const SUB={'توحید و رسالت':'Tawheed & Risalat','شانِ مصطفیٰ ﷺ':'Status of the Prophet ﷺ','صحابہ و اہل بیت':'Sahaba & Ahl-e-Bait','اولیاء، وسیلہ و ایصالِ ثواب':'Awliya, Wasila & Isal-e-Sawab','آخرت، قبر و قیامت':'Grave, Qiyamat & Akhirat','ردِّ بدمذہب و مناظرہ':'Refuting deviant sects','طہارت':'Taharat','نماز':'Namaz','روزہ و رمضان':'Roza & Ramadan','زکوٰۃ و صدقات':'Zakat & Sadaqat','حج، عمرہ و قربانی':'Hajj, Umrah & Qurbani','نکاح، طلاق و خانگی مسائل':'Nikah, Talaq & Family','تجارت، سود و معاملات':'Business & Interest','وراثت و وصیت':'Inheritance','حلال و حرام، لباس و زینت':'Halal, Haram & Dress','عمومی شرعی مسائل':'General Q&A','تصوف و سلوک':'Tasawwuf & Suluk','پیری مریدی و بیعت':"Murshid & Bay'at",'تزکیۂ نفس و اخلاق':'Tazkiya & Akhlaq','ذکر و اوراد':'Zikr & Awrad','تفسیرِ قرآن':'Tafseer','حدیث و شرحِ حدیث':'Hadith talks','سیرت و تاریخ':'Seerah & History','اصلاحی و عمومی بیانات':'General talks','تفسیر و علوم القرآن':'Tafseer & Uloom-ul-Quran','حدیث':'Hadith','اصولِ حدیث':'Usool-e-Hadith','فقہ':'Fiqh','اصولِ فقہ و افتاء':'Usool-e-Fiqh & Ifta','فرائض و میراث':'Faraiz & Meeras','عقائد و علمِ کلام':'Aqaid & Ilm-ul-Kalam','تصوف':'Tasawwuf','سیرت':'Seerah','صرف، نحو و عربی زبان':'Sarf, Nahw & Arabic','منطق، فلسفہ و مناظرہ':'Mantiq, Falsafa & Munazara','ادب و بلاغت':'Adab & Balaghat','متفرق':'Miscellaneous','رؤیتِ ہلال، فلکیات و توقیت':'Moon sighting, Astronomy & Timings','فتنۂ انجینئر محمد علی مرزا':"Fitna: Engineer Muhammad Ali Mirza",'فتنۂ طاہر القادری':"Fitna: Tahir-ul-Qadri",'فتنۂ غامدیت':"Fitna: Ghamidi",'فتنۂ ساحل عدیم':"Fitna: Sahil Adeem",'فتنۂ ذاکر نائیک':"Fitna: Zakir Naik",'فتنۂ قادیانیت':"Fitna: Qadiyaniyat",'فتنۂ رافضیت و شیعیت':"Fitna: Rafziyat & Shiyat",'فتنۂ تفضیلیت':"Fitna: Tafzeeliyat",'فتنۂ ناصبیت و خارجیت':"Fitna: Nasibiyat & Kharijiyat",'فتنۂ وہابیت و غیر مقلدیت':"Fitna: Wahabiyat & Ghair-Muqallidiyat",'فتنۂ دیوبندیت':"Fitna: Deobandiyat",'فتنۂ انکارِ حدیث':"Fitna: Inkar-e-Hadith",'فتنۂ الحاد و دہریت':"Fitna: Ilhad & Atheism"};
-const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',duroos:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13'};
+const ICON={'':'M4 10v10h5v-6h6v6h5V10l-8-6z',aqaid:'M12 2l2.4 5 5.6.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.6-.8z',masail:'M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8',tasawwuf:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',other:'M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z',duroos:'M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z',darsiyat:'M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 6v13',saved:'M6 3h12v18l-6-4-6 4z'};
+// videos the viewer saved to watch later, kept on this device only
+const SV=()=>{try{return JSON.parse(localStorage.getItem('asv-saved')||'[]')}catch(e){return[]}};
+const setSV=a=>{try{localStorage.setItem('asv-saved',JSON.stringify(a))}catch(e){}};
+const svKey=v=>(v[5]==='darsiyat'?'l-':'v-')+v[0];
 const COL=['#c2185b','#7b1fa2','#303f9f','#0288d1','#00796b','#689f38','#f57c00','#5d4037','#455a64','#d32f2f','#1976d2','#388e3c'];
 const PER=36;
 const KINDS=['fann','channel','title','play','remove','other'];
@@ -335,7 +339,7 @@ async function load(){
 }
 
 function guide(){
-  const cc={'':D.v.length};D.v.forEach(v=>cc[v[5]]=(cc[v[5]]||0)+1);
+  const cc={'':D.v.length};D.v.forEach(v=>cc[v[5]]=(cc[v[5]]||0)+1);cc.saved=SV().length;
   const chs=D.channels.map((c,i)=>[c,i]).filter(x=>x[0].n).sort((a,b)=>b[0].n-a[0].n);
   $('#guide').innerHTML=[['','All videos'],...Object.keys(CAT).map(k=>[k,CAT[k]])].map(([k,l])=>`<button class="gi" type="button" data-c="${k}"><svg class="ic" viewBox="0 0 24 24"><path d="${ICON[k]}" fill="${k==='masail'||k==='darsiyat'?'none':'currentColor'}" stroke="${k==='masail'||k==='darsiyat'?'currentColor':'none'}" stroke-width="1.8"/></svg><span>${esc(l)}</span><em>${(cc[k]||0).toLocaleString('en')}</em></button>`+(k==='aqaid'&&FT().size?`<button class="gi gsub" type="button" data-c="aqaid" data-fg="1"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><bdi>ردِّ فتن</bdi> · Refuting fitnas</span><em>${D.v.filter(v=>FT().has(v[6])).length.toLocaleString('en')}</em></button>`:'')).join('')
    +`<hr><h4>Scholars &amp; channels</h4>`+chs.map(([c,i])=>`<button class="gi" type="button" data-ch="${i}">${av(i)}<span>${esc(c.name)}</span></button>`).join('')
@@ -344,6 +348,7 @@ function guide(){
 
 function filtered(){
   const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(st.cat==='saved'){const ss=new Set(SV());return D.v.filter(v=>ss.has(svKey(v))&&q.every(w=>v.s.includes(w)))}
   return D.v.filter(v=>(st.ch===''||v[2]==st.ch)&&(st.cat?v[5]===st.cat:!v[9])&&q.every(w=>v.s.includes(w)));
 }
 
@@ -353,7 +358,7 @@ const fo=()=>D.fannOrder||[...new Set(Object.values(D.fann||{}))];
 function home(){
   const b=filtered();const sc={};b.forEach(v=>sc[v[6]]=(sc[v[6]]||0)+1);
   if(st.sub&&!sc[st.sub])st.sub='';
-  const dset=new Set(D.subs.darsiyat||[]);const subs=(st.cat?D.subs[st.cat]:Object.keys(sc).filter(k=>!dset.has(k)).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
+  const dset=new Set(D.subs.darsiyat||[]);const subs=(st.cat&&st.cat!=='saved'?D.subs[st.cat]:Object.keys(sc).filter(k=>!dset.has(k)).sort((x,y)=>sc[y]-sc[x])).filter(s=>sc[s]);
   if(st.cat==='darsiyat'){const fc={};subs.forEach(k=>{const f=bf(k);fc[f]=(fc[f]||0)+1});if(st.fann&&!fc[st.fann])st.fann='';const cur=st.sub?bf(st.sub):st.fann;
     $('#chips').innerHTML=[`<button class="chp" type="button" data-f="" aria-pressed="${!cur}">All books</button>`,...fo().filter(f=>fc[f]).map(f=>`<button class="chp" type="button" data-f="${esc(f)}" aria-pressed="${cur===f}">${esc(SUB[f]||f)} (${fc[f]})</button>`)].join('')}
   else if(st.cat==='aqaid'&&FT().size){const ft=FT(),fs=subs.filter(s=>ft.has(s)),fn=fs.reduce((n,s)=>n+sc[s],0);if(st.sub&&ft.has(st.sub))st.fg=true;if(!fn)st.fg=false;
@@ -400,6 +405,7 @@ function watch(id,les){
   const pw=$('#pl').clientWidth||800,ph=Math.round(pw*9/16);
   $('#pl').innerHTML=isFb?`<iframe width="${pw}" height="${ph}" style="width:${pw}px;height:${ph}px" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(fbUrl)}&show_text=false&autoplay=true&width=${pw}&height=${ph}" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen scrolling="no"></iframe>`:`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v[0])}?autoplay=1&rel=0" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   $('#wt').textContent=v[1];$('#wt').className='wt'+RT(v[1]);
+  $('#sv').dataset.k=svKey(v);$('#sv').textContent=SV().includes(svKey(v))?'★ Saved':'☆ Save';
   const c=D.channels[v[2]];
   $('#wch').innerHTML=`${av(v[2])}<div><b>${esc(c.name)}</b><span class="sub">${c.n.toLocaleString('en')} videos here</span></div><button class="pill" type="button" data-goch="${v[2]}">All videos</button>`;
   $('#yt').href=isFb?fbUrl:'https://www.youtube.com/watch?v='+encodeURIComponent(v[0]);
@@ -443,6 +449,7 @@ $('#home').addEventListener('click',e=>{e.preventDefault();st={...st,cat:'',sub:
 $('#menu').addEventListener('click',()=>{if(innerWidth<=1000)document.body.classList.toggle('open');else document.body.classList.toggle('mini');navState()});
 $('#wch').addEventListener('click',e=>{const t=e.target.closest('[data-goch]');if(!t)return;st.ch=t.dataset.goch;st.cat='';st.sub='';goHome()});
 $('#desc').addEventListener('click',e=>{const t=e.target.closest('[data-gocat]');if(!t)return;st={...st,cat:t.dataset.gocat,sub:t.dataset.gosub||'',fann:t.dataset.gofann||'',fg:false,ch:'',q:''};$('#q').value='';goHome();scrollTo(0,0)});
+$('#sv').addEventListener('click',()=>{const k=$('#sv').dataset.k;if(!k)return;let a=SV();const on=a.includes(k);a=on?a.filter(x=>x!==k):[k,...a];setSV(a);$('#sv').textContent=on?'☆ Save':'★ Saved';guide()});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#yt').href);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}setTimeout(()=>$('#cp').textContent='Copy link',1500)});
 addEventListener('hashchange',route);
 // ---- phone tab bar ----

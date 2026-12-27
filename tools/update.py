@@ -43,6 +43,35 @@ def feed(kind, ident):
             time.sleep(2 + attempt * 3)
 
 
+def fill_lengths(rows, limit=40):
+    """Videos from the RSS feeds come without their length; read it from each watch page
+    (a few dozen per run, so the list shows every video's length within a few hours)."""
+    import random
+    import re
+    todo = [r for r in rows if not r[4] and not r[7] and not (len(r) > 10 and r[10] == "fb")]
+    random.shuffle(todo)
+    todo = todo[:limit]
+
+    def one(r):
+        try:
+            req = urllib.request.Request(f"https://www.youtube.com/watch?v={r[0]}&hl=en",
+                                         headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+            html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+            m = re.search(r'"lengthSeconds":"(\d+)"', html)
+            sec = int(m.group(1)) if m else 0
+            if sec:
+                h, mi, se = sec // 3600, sec // 60 % 60, sec % 60
+                r[4] = f"{h}:{mi:02d}:{se:02d}" if h else f"{mi}:{se:02d}"
+                return 1
+        except Exception:
+            pass
+        return 0
+
+    with ThreadPoolExecutor(8) as ex:
+        done = sum(ex.map(one, todo))
+    print(f"video lengths filled: {done} of {len(todo)} tried")
+
+
 def main():
     d = json.load(open(DATA, encoding="utf-8"))
     rows = d["v"]
@@ -96,6 +125,10 @@ def main():
 
     if added:
         d["v"] = new_rows + rows
+    try:
+        fill_lengths(d["v"])
+    except Exception as e:
+        print("video lengths skipped:", e)
     d["updated"] = datetime.date.today().isoformat()
     json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"added {added} new videos; total {len(d['v'])}")
