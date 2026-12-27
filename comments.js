@@ -85,7 +85,7 @@
 .bqc .bq-opt.bad input:checked+span{background:#b3261e;border-color:#b3261e}
 .bqc textarea{font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid var(--bq-line);border-radius:12px;padding:8px 12px;min-height:96px;resize:vertical}
 .bqc textarea:focus{outline:2px solid var(--bq-gold);outline-offset:1px}
-.bqc .bq-hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}
+.bqc .bq-hp{position:absolute;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .bqc .bq-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .bqc .bq-send{font:inherit;font-weight:600;background:var(--bq-acc);color:#fff;border:0;border-radius:18px;padding:6px 20px;cursor:pointer}
 .bqc .bq-send:disabled{opacity:.6;cursor:default}
@@ -166,7 +166,7 @@ dialog.bqd .bqc{border-top:0}`;
       try {
         const r = await fetch(`${API}/api/comments`, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: (me() || {}).token, site: o.site, page: o.page, title: o.title || "", url: o.url || location.href,
-            answers, mistake, body, website: hp.value, t: Date.now() - started }) });
+            answers, mistake, body, now: o.now || null, website: hp.value, t: Date.now() - started }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) { msg.textContent = (j.error && L.errs[j.error]) || L.err; msg.className = "bq-msg err"; btn.disabled = false; return; }
         if (j.token) { setMe({ token: j.token, num: j.num }); el.querySelector(".bq-who").textContent = L.you(j.num); }
